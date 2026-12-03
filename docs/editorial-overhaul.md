@@ -137,3 +137,22 @@ A production GET of `https://www.almostlore.com/` returned 200 before this chang
 | Ops Worker | Unchanged |
 
 This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
+
+## Story answers, 2026-12-03
+
+Task MOGUL-AIO-GSC-001 has no separate GitHub issue. The change is pull request [#47](https://github.com/laqaer/almost-lore/pull/47). Commit [`1b7eb7f`](https://github.com/laqaer/almost-lore/commit/1b7eb7f0110d680e507e8599265458db43157d6e) added the summaries and questions. The corrected wording is the text in those three story files on the pull request. The Bering Island summary places the island about a hundred miles off the coast the crew wanted. The questions do not mention the essay file.
+
+Three essays open with a short summary under the dek and a Questions block. The pages are `/stories/venezuelan-crisis-1895`, `/stories/aqua-tofana-myth-vs-record`, and `/stories/bering-island-winter`. Each Questions block emits FAQPage JSON-LD from the same questions and answers. Titles, deks, essay paragraphs, and source notes on those pages are unchanged. The Venezuela source-book link and Associates disclosure are unchanged. Only those three essays have a summary. `updated` on those three essays is 2026-12-03. That date is the visible byline, the Article JSON-LD `dateModified`, the Open Graph modified time, and the sitemap `lastModified`. AdSense stays off.
+
+Local checks ran against the static export of that commit. `npm ci`, `npx playwright install chromium`, `npm run build`, and `npm run test:e2e` completed. The suite passed 18 tests on desktop and mobile Chromium. After `updated` moved to 2026-12-03, `npm run build` and `npm run test:e2e` passed again. The rebuilt pages show that date in the byline, Article `dateModified`, Open Graph modified time, and sitemap `lastmod`. Playwright serves the export at `127.0.0.1:4322` and leaves the ops Worker untouched.
+
+| Stage | Status |
+| --- | --- |
+| Implementation | Complete in the pull request |
+| Local static-export verification | Passed on `1b7eb7f` |
+| Merge | Not merged |
+| Website deployment | Not deployed |
+| Production check | Not run |
+| Ops Worker | Unchanged |
+
+This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.

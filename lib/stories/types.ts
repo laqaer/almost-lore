@@ -30,6 +30,7 @@ export type Story = {
   slug: string;
   title: string;
   dek: string;
+  summary?: string;
   hook: string;
   yearLabel: string;
   published: string;
