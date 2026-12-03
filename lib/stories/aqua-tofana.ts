@@ -8,7 +8,7 @@ export const aquaTofanaStory: Story = {
   hook: "The famous body count is part of the legend. The trial is in the archive.",
   yearLabel: "1633–1659",
   published: "2026-09-11",
-  updated: "2026-10-28",
+  updated: "2026-12-03",
   sourcesNote:
     "This essay is original prose. It follows the public scholarly reconstruction of the Palermo and Rome poison cases — especially work that uses the 1659 notarial transcript and related Roman archival material — and it treats nineteenth-century retellings as retellings. We have not claimed to re-transcribe sealed files. Where historians still disagree on kinship, recipe, and victim counts, the disagreement stays visible.",
   sections: [
