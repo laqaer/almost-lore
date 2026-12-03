@@ -74,7 +74,7 @@ export const venezuelanCrisisStory: Story = {
   faq: [
     {
       question: "What did Cleveland threaten on 17 December 1895?",
-      answer: "On 17 December 1895, President Grover Cleveland asked Congress to fund a boundary commission. He also attached a threat. If Britain held territory the American inquiry judged Venezuelan, the United States should resist by every means in its power. His message did not order a mobilization. There is no landing in this file.",
+      answer: "On 17 December 1895, President Grover Cleveland asked Congress to fund a boundary commission. He also attached a threat. If Britain held territory the American inquiry judged Venezuelan, the United States should resist by every means in its power. His message did not order a mobilization.",
     },
     {
       question: "Why had Venezuela and Britain already broken relations?",

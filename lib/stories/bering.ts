@@ -4,7 +4,7 @@ export const beringStory: Story = {
   slug: "bering-island-winter",
   title: "The last winter of Vitus Bering",
   dek: "His expedition reached the American coast. The voyage home ended in a wreck, a winter camp, and a boat the survivors had to build themselves.",
-  summary: "In 1741 Vitus Bering’s ship St. Peter reached the American coast and turned back toward Kamchatka with scurvy already in the crew. In November 1741 the ship came ashore on an uninhabited island about a hundred miles off that coast, later called Bering Island, and Bering died there on 8 December 1741. The survivors built a smaller boat from the wreck, and forty-six men reached Avacha Bay on 26 August 1742.",
+  summary: "In 1741 Vitus Bering’s ship St. Peter reached the American coast and turned back toward Kamchatka with scurvy already in the crew. In November 1741 the ship came ashore on an uninhabited island about a hundred miles off the coast they wanted, later called Bering Island, and Bering died there on 8 December 1741. The survivors built a smaller boat from the wreck, and forty-six men reached Avacha Bay on 26 August 1742.",
   hook: "The survivors sailed home in a boat made from the wreck. Their captain stayed behind.",
   yearLabel: "1741–1742",
   published: "2026-09-25",
@@ -76,7 +76,7 @@ export const beringStory: Story = {
     },
     {
       question: "When did Vitus Bering die?",
-      answer: "Vitus Bering died on the island on 8 December 1741. That is the date in the naval chronology and in Bancroft. A Russian popular account puts the death on 6 December. This essay stays with 8 December. He was sixty. Steller attributed the death to hunger, thirst, cold, adversity, and grief.",
+      answer: "Vitus Bering died on the island on 8 December 1741. That is the date in the naval chronology and in Bancroft. A Russian popular account puts the death on 6 December. He was sixty. Steller attributed the death to hunger, thirst, cold, adversity, and grief.",
     },
     {
       question: "How did the survivors get back to Kamchatka?",

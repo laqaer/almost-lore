@@ -4,7 +4,7 @@ export const aquaTofanaStory: Story = {
   slug: "aqua-tofana-myth-vs-record",
   title: "Aqua Tofana, after the legend",
   dek: "The story promises one poisoner and six hundred dead husbands. The Roman archive holds a real prosecution, disputed identities, and a very different chronology.",
-  summary: "In July 1659, five women were hanged in Rome’s Campo de’ Fiori after an investigation into poison and suspected murder. Later retellings gathered that story around Giulia Tofana and six hundred dead husbands, but in the archival reconstruction followed here she had died in 1651, and the 1659 prosecution involved a network of clients and intermediaries. Historians who have sat with the transcript do not treat six hundred, or a contemporary rumor of perhaps five hundred husbands, as a body count.",
+  summary: "In July 1659, five women were hanged in Rome’s Campo de’ Fiori after an investigation into poison and suspected murder. Later retellings gathered that story around Giulia Tofana and six hundred dead husbands, but the archival reconstruction dates her death to 1651, and the 1659 prosecution involved a network of clients and intermediaries. Historians who have sat with the transcript do not treat six hundred, or a contemporary rumor of perhaps five hundred husbands, as a body count.",
   hook: "The famous body count is part of the legend. The trial is in the archive.",
   yearLabel: "1633–1659",
   published: "2026-09-11",
@@ -62,7 +62,7 @@ export const aquaTofanaStory: Story = {
     },
     {
       question: "Was Giulia Tofana among the women hanged in 1659?",
-      answer: "In the archival reconstruction followed here, the woman later known as Giulia Tofana had died in 1651. Archival work identifies a Giulia Mangiardi, arrived in Rome from Palermo, dead in 1651, eight years before the hangings the legend assigns to her. Historians who have read the death record treat her end as a certificate and an age, with no scaffold. The law, in that reconstruction, never caught up with her.",
+      answer: "The archival reconstruction dates the death of the woman later known as Giulia Tofana to 1651. Archival work identifies a Giulia Mangiardi, arrived in Rome from Palermo, dead in 1651, eight years before the hangings the legend assigns to her. Historians who have read the death record treat her end as a certificate and an age, with no scaffold. The law, in that reconstruction, never caught up with her.",
     },
     {
       question: "When does the Aqua Tofana record begin?",
