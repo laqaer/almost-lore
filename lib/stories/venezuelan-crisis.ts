@@ -4,6 +4,7 @@ export const venezuelanCrisisStory: Story = {
   slug: "venezuelan-crisis-1895",
   title: "The Venezuela crisis that threatened a wider war",
   dek: "In 1895, an argument over British Guiana’s boundary brought a threat from Washington. A treaty eased the crisis. Its map did not settle the dispute.",
+  summary: "On 17 December 1895, President Grover Cleveland asked Congress to fund a boundary commission for the disputed border between Venezuela and British Guiana, and he said the United States should resist by every means in its power if Britain held territory the inquiry judged Venezuelan. On 2 February 1897 Britain and Venezuela signed a treaty to arbitrate the boundary. The award of 3 October 1899 gave Venezuela the mouth of the Orinoco and British Guiana the larger share of the inland territory, and the line did not end the dispute.",
   hook: "A line on a South American map brought a threat from the White House.",
   yearLabel: "1895–1899",
   published: "2026-09-26",
@@ -70,4 +71,26 @@ export const venezuelanCrisisStory: Story = {
     href: "https://www.amazon.com/dp/1313429082?tag=laqaer-20",
     note: "Cleveland’s account of the boundary dispute between Venezuela and British Guiana, and of the American intervention in 1895.",
   },
+  faq: [
+    {
+      question: "What did Cleveland threaten on 17 December 1895?",
+      answer: "On 17 December 1895, President Grover Cleveland asked Congress to fund a boundary commission. He also attached a threat. If Britain held territory the American inquiry judged Venezuelan, the United States should resist by every means in its power. His message did not order a mobilization. There is no landing in this file.",
+    },
+    {
+      question: "Why had Venezuela and Britain already broken relations?",
+      answer: "The disputed border lay between Venezuela and British Guiana. Britain held the colonies the Dutch had ceded at the end of the Napoleonic wars. Venezuela inherited the Spanish claim. Robert Schomburgk’s survey of 1841, made for Britain, was a surveyor’s line, with posts, not a treaty Venezuela had signed. Venezuela addressed notes on 26 and 31 January 1887. They demanded evacuation of the territory Britain held from the mouth of the Orinoco to the Pomeroon. Relations were broken.",
+    },
+    {
+      question: "Did Britain accept arbitration of the whole claim in 1895?",
+      answer: "Olney’s instruction of 20 July 1895 asked whether Britain would submit the Venezuelan boundary question in its entirety to impartial arbitration. The replies are dated 26 November 1895. One rejected the Monroe Doctrine as a rule of international law and as a reason the United States could demand to umpire a boundary between Britain and another American state. Arbitration of the entire Venezuelan claim, including districts Britain said it had long administered, was declined.",
+    },
+    {
+      question: "What did the 1899 award give each side?",
+      answer: "On 2 February 1897, at Washington, Britain and Venezuela signed a treaty to arbitrate the boundary. The United States is not a party to it. Article IV said that adverse holding or prescription during fifty years shall make a good title. The award is dated 3 October 1899. It was unanimous. Venezuela received the Orinoco mouth. British Guiana received the larger share of the inland territory that had been in dispute.",
+    },
+    {
+      question: "Did the 1899 award settle the boundary?",
+      answer: "The near-war of 1895 ended in a treaty, not in a battle. The boundary did not end as a controversy. In 1949, after Severo Mallet-Prevost’s death, a memorandum he had left was published. It alleges that the award was a political bargain rather than a judicial finding. That is a later allegation, not a finding of the tribunal. In 1966 Britain and Venezuela signed the Geneva Agreement, which recorded the controversy as still open. The disagreement has since been put before the International Court of Justice.",
+    },
+  ],
 };

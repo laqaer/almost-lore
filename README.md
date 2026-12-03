@@ -33,7 +33,7 @@ Published at `almostlore.com`. Set `NEXT_PUBLIC_SITE_URL` if the deploy URL shou
 | `/friends` | Blogroll of people and their personal sites |
 | `/privacy` | Privacy page, naming any ads, affiliate links, or analytics if added |
 
-The archive supports local search and topic filters. Essays remain typed content. Article JSON-LD is used only on story pages. Contact uses ContactPage JSON-LD. Friends and support use WebPage JSON-LD. The five essays that already have further reading also show a Questions block, and those pages emit FAQPage JSON-LD from the same questions and answers.
+The archive supports local search and topic filters. Essays remain typed content. Article JSON-LD is used only on story pages. Contact uses ContactPage JSON-LD. Friends and support use WebPage JSON-LD. Eight essays show a Questions block, and those pages emit FAQPage JSON-LD from the same questions and answers: Poyais, Darien, Fashoda, the Trent Affair, the Pig War, the Venezuela crisis, Aqua Tofana, and the Bering Island winter. The Venezuela crisis, Aqua Tofana, and the Bering Island winter also open with a short summary taken from that essay.
 
 Card checkout and the support queue live on the Cloudflare Worker `almost-lore-ops`, not in this static export. The paid file body is not in this public repository. Operating notes are in `ops/`.
 

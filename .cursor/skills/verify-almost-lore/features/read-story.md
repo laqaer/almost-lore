@@ -40,4 +40,4 @@ Preconditions:
 - Wikimedia and book links are sources, not local navigation. The HTTP helper must refuse their off-site origins.
 - A source note preserves uncertainty. Do not remove caveats to simplify expected copy.
 - Article JSON-LD belongs on story pages. The hub includes WebSite data and does not become an Article.
-- The five essays that already have further reading show a Questions heading and a FAQPage script. `/stories/caroline-affair` has Article JSON-LD and no FAQPage script.
+- Eight essays show a Questions heading and a FAQPage script: Poyais, Darien, Fashoda, the Trent Affair, the Pig War, the Venezuela crisis, Aqua Tofana, and the Bering Island winter. `/stories/caroline-affair` has Article JSON-LD and no FAQPage script. The Venezuela crisis, Aqua Tofana, and the Bering Island winter also show a short summary in the story heading.

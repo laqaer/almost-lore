@@ -1,10 +1,14 @@
 import { test as base, expect, type Page } from "@playwright/test";
 import { stories } from "../../lib/stories";
+import { aquaTofanaStory } from "../../lib/stories/aqua-tofana";
+import { beringStory } from "../../lib/stories/bering";
 import { darienStory } from "../../lib/stories/darien";
 import { fashodaStory } from "../../lib/stories/fashoda";
 import { pigWarStory } from "../../lib/stories/pig-war";
 import { poyaisStory } from "../../lib/stories/poyais";
 import { trentAffairStory } from "../../lib/stories/trent-affair";
+import { venezuelanCrisisStory } from "../../lib/stories/venezuelan-crisis";
+import type { Story } from "../../lib/stories/types";
 
 const test = base.extend<{ runtimeCheck: void }>({
   runtimeCheck: [async ({ page }, use) => {
@@ -169,6 +173,38 @@ test("further-reading essays show the same questions on the page and in FAQPage 
   await page.goto("/stories/caroline-affair");
   expect(await page.content()).not.toContain("FAQPage");
   await expect(page.getByRole("heading", { name: "Questions", exact: true })).toHaveCount(0);
+});
+
+test("three essays show a summary and a FAQPage with the same questions", async ({ page }) => {
+  const answered: Story[] = [venezuelanCrisisStory, aquaTofanaStory, beringStory];
+  for (const story of answered) {
+    await page.goto(`/stories/${story.slug}`);
+    if (!story.summary || !story.faq) throw new Error(`${story.slug} summary and questions`);
+    await expect(page.locator("header.story-heading").getByText(story.summary, { exact: true })).toBeVisible();
+    const faq = page.locator("#faq");
+    await expect(faq.getByRole("heading", { name: "Questions", exact: true })).toBeVisible();
+    await expect(faq.locator("li")).toHaveCount(story.faq.length);
+    const html = await page.content();
+    expect(html).toContain('"@type":"Article"');
+    const faqScript = html
+      .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+      ?.find((script) => script.includes('"@type":"FAQPage"'));
+    if (!faqScript) throw new Error(`${story.slug} FAQPage script`);
+    const faqPage = JSON.parse(faqScript.replace(/^<script type="application\/ld\+json">/, "").replace(/<\/script>$/, "")) as {
+      "@type": string;
+      mainEntity: { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }[];
+    };
+    expect(faqPage["@type"]).toBe("FAQPage");
+    expect(faqPage.mainEntity).toHaveLength(story.faq.length);
+    expect(faqPage.mainEntity.map((item) => item["@type"])).toEqual(story.faq.map(() => "Question"));
+    expect(faqPage.mainEntity.map((item) => item.name)).toEqual(story.faq.map((item) => item.question));
+    expect(faqPage.mainEntity.map((item) => item.acceptedAnswer["@type"])).toEqual(story.faq.map(() => "Answer"));
+    expect(faqPage.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(story.faq.map((item) => item.answer));
+    for (const item of story.faq) {
+      await expect(faq.getByText(item.question, { exact: true })).toBeVisible();
+      await expect(faq.getByText(item.answer, { exact: true })).toBeVisible();
+    }
+  }
 });
 
 test("the footer opens a valid RSS document without failed feed requests", async ({ page }) => {

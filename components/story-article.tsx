@@ -49,6 +49,7 @@ export function StoryArticle({ story }: { story: Story }) {
         <p className="kicker">{collection} · {story.yearLabel}</p>
         <h1>{story.title}</h1>
         <p className="story-dek">{story.dek}</p>
+        {story.summary ? <p className="story-summary">{story.summary}</p> : null}
         <div className="story-byline">
           <span>By the Almost Lore editors</span><span>{readingMinutes(story)} min read</span>
           <time dateTime={story.updated}>Updated {story.updated}</time><StoryTools url={url} />

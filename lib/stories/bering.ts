@@ -4,6 +4,7 @@ export const beringStory: Story = {
   slug: "bering-island-winter",
   title: "The last winter of Vitus Bering",
   dek: "His expedition reached the American coast. The voyage home ended in a wreck, a winter camp, and a boat the survivors had to build themselves.",
+  summary: "In 1741 Vitus Bering’s ship St. Peter reached the American coast and turned back toward Kamchatka with scurvy already in the crew. In November 1741 the ship came ashore on an uninhabited island about a hundred miles off that coast, later called Bering Island, and Bering died there on 8 December 1741. The survivors built a smaller boat from the wreck, and forty-six men reached Avacha Bay on 26 August 1742.",
   hook: "The survivors sailed home in a boat made from the wreck. Their captain stayed behind.",
   yearLabel: "1741–1742",
   published: "2026-09-25",
@@ -62,6 +63,28 @@ export const beringStory: Story = {
       author: "Stephen R. Bown",
       href: "https://www.amazon.com/dp/0306825198?tag=laqaer-20",
       note: "A history of the Second Kamchatka Expedition, the wreck of St. Peter, and the winter on Bering Island.",
+    },
+  ],
+  faq: [
+    {
+      question: "Did Bering reach America in 1741?",
+      answer: "On 16 July 1741 the lookouts on St. Peter raised a high coast and a peak the expedition would call Mount Saint Elias. Bering had already sailed the strait named for him in 1728 without seeing America. The 1741 voyage reached the American coast. The crew did not stay to found anything. Fresh water was short, scurvy was already in the crew, and St. Peter turned back toward Kamchatka.",
+    },
+    {
+      question: "Where did St. Peter spend the winter of 1741?",
+      answer: "By November 1741 the men aboard St. Peter were looking for home. When land appeared, it was not the mainland they needed. The ship came ashore on an uninhabited island about a hundred miles off the coast they wanted. Later it would be called Bering Island. The hull did not survive the landing as a ship. The crew dug pits in the sand and roofed them.",
+    },
+    {
+      question: "When did Vitus Bering die?",
+      answer: "Vitus Bering died on the island on 8 December 1741. That is the date in the naval chronology and in Bancroft. A Russian popular account puts the death on 6 December. This essay stays with 8 December. He was sixty. Steller attributed the death to hunger, thirst, cold, adversity, and grief.",
+    },
+    {
+      question: "How did the survivors get back to Kamchatka?",
+      answer: "In the spring the survivors broke St. Peter down and built a smaller vessel from the timber. Forty-six men left the island in mid-August 1742 under the senior officer, Sven Waxell, and anchored in Avacha Bay on 26 August 1742.",
+    },
+    {
+      question: "How many of St. Peter’s company died that winter?",
+      answer: "One ship’s tally that later surveys repeat puts the company of St. Peter at seventy-five and the deaths after the wreck, through the winter, at about thirty. How many sailed, and how many of the roughly thirty winter deaths belong to the island rather than the crossing, moves between ledgers. Fold in the scurvy cases from the crossing and the number gets rounder and less honest.",
     },
   ],
 };

@@ -4,6 +4,7 @@ export const aquaTofanaStory: Story = {
   slug: "aqua-tofana-myth-vs-record",
   title: "Aqua Tofana, after the legend",
   dek: "The story promises one poisoner and six hundred dead husbands. The Roman archive holds a real prosecution, disputed identities, and a very different chronology.",
+  summary: "In July 1659, five women were hanged in Rome’s Campo de’ Fiori after an investigation into poison and suspected murder. Later retellings gathered that story around Giulia Tofana and six hundred dead husbands, but in the archival reconstruction followed here she had died in 1651, and the 1659 prosecution involved a network of clients and intermediaries. Historians who have sat with the transcript do not treat six hundred, or a contemporary rumor of perhaps five hundred husbands, as a body count.",
   hook: "The famous body count is part of the legend. The trial is in the archive.",
   yearLabel: "1633–1659",
   published: "2026-09-11",
@@ -52,6 +53,28 @@ export const aquaTofanaStory: Story = {
         "None of this makes Aqua Tofana wholesome. A slow poison sold through intermediaries, in a city where a wife had few legal exits, is already a dark enough public fact. The leftover myth is the part that turns those women into a single legendary chemist and their clients into a statistic. That is a different product. It is closer to a cautionary tale about female conspiracy than to a reading of a notarial hand.",
         "If you arrived from a sentence about six hundred corpses and a cosmetic vial, the honest remainder is smaller and stranger. A Palermo execution in 1633. A Roman woman later called Tofana who, on the better reconstruction, died in bed in 1651. A 1659 prosecution that did hang people, did frighten a government, and did leave a transcript long enough that popes preferred it shut. The almost, here, is not that the poison missed. It is that the legend missed the file, and then spent two centuries pretending the file had never been the point.",
       ],
+    },
+  ],
+  faq: [
+    {
+      question: "Who was hanged in Rome in July 1659?",
+      answer: "In July 1659, five women were hanged in Rome’s Campo de’ Fiori after an investigation into poison and suspected murder. In 1659 the papal city’s investigators moved against a network that mixed fortune-telling, the sale of a liquid, and the suspicion of murder. Gironima Spana sits at the center of the later scholarly versions. Giovanna de Grandis is another name that survives beside hers.",
+    },
+    {
+      question: "Was Giulia Tofana among the women hanged in 1659?",
+      answer: "In the archival reconstruction followed here, the woman later known as Giulia Tofana had died in 1651. Archival work identifies a Giulia Mangiardi, arrived in Rome from Palermo, dead in 1651, eight years before the hangings the legend assigns to her. Historians who have read the death record treat her end as a certificate and an age, with no scaffold. The law, in that reconstruction, never caught up with her.",
+    },
+    {
+      question: "When does the Aqua Tofana record begin?",
+      answer: "The earliest solid public mention is not Rome. In 1632 and 1633, in Palermo, women including Francesca la Sarda and Teofania di Adamo were tied to a poison later remembered as Aqua Tofana. Teofania was executed in 1633. Later writers made her the mother of the more famous Giulia, or the inventor of the recipe, or both. Historians still disagree on the kinship.",
+    },
+    {
+      question: "Do historians know that the liquid was arsenic?",
+      answer: "Arsenic is the usual inference for what the liquid was. It fits the period, the apothecary trade, and the way slow poisoning was described. It is still an inference. No one has produced a sealed flask from 1659, chemically assayed, and labeled in a hand everyone trusts.",
+    },
+    {
+      question: "Did Aqua Tofana kill six hundred husbands?",
+      answer: "Later retellings say Giulia Tofana helped kill six hundred husbands. A contemporary rumor after the hangings reached for a round figure, perhaps five hundred husbands, hidden by plague. Historians who have sat with the transcript do not treat either figure as a body count. The archive can show a trade in a liquid and a set of accusations. It cannot, from the material now in public scholarly circulation, support a serial-killer census with a famous woman’s name at the top.",
     },
   ],
 };
