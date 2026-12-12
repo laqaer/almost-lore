@@ -2,80 +2,69 @@ import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
 import { StoryArchive } from "@/components/story-archive";
-import { getStory, readingMinutes, stories, storyPath } from "@/lib/stories";
-import { storyCollections } from "@/lib/stories/collections";
-import { storyMedia } from "@/lib/stories/media";
+import { stories, storyPreview } from "@/lib/stories";
+import { carolineAffairStory } from "@/lib/stories/caroline-affair";
+import { forgottenSchemeStory } from "@/lib/stories/forgotten-scheme";
+import { pigWarStory } from "@/lib/stories/pig-war";
+import { poyaisStory } from "@/lib/stories/poyais";
 
 export default function HomePage() {
-  const lead = getStory("caroline-affair")!;
-  const leadMedia = storyMedia[lead.slug];
-  const picks = ["poyais-invented-country", "pig-war-san-juan", "forgotten-scheme"].map((slug) => getStory(slug)!);
-  const previews = stories.map((story) => ({
-    slug: story.slug, title: story.title, dek: story.dek, yearLabel: story.yearLabel,
-    collection: storyCollections[story.slug], minutes: readingMinutes(story), media: storyMedia[story.slug],
-  }));
+  const lead = storyPreview(carolineAffairStory);
+  const poyais = storyPreview(poyaisStory);
+  const picks = [poyais, storyPreview(pigWarStory), storyPreview(forgottenSchemeStory)];
+  const file = poyaisStory.dossier;
 
   return (
     <div className="shell">
-      <section className="opening-line">
-        <div><p className="kicker">History took a strange turn.</p><h1>Come down the rabbit hole.</h1></div>
-        <p>Remarkable true stories, hidden in the public record.<br /> A little disbelief is a good place to begin.</p>
-      </section>
       <section className="front-page" aria-label="Featured stories">
         <div className="cover-story">
-          <Link href={storyPath(lead.slug)} className="cover-link" aria-label="Read the Caroline affair">
-            <Image src={leadMedia.src} alt={leadMedia.alt} width={leadMedia.width} height={leadMedia.height} preload sizes="(min-width: 1000px) 65vw, 100vw" unoptimized />
+          <Link href={lead.href} className="cover-link" aria-label="Read the Caroline affair">
+            <Image src={lead.media.src} alt={lead.media.alt} width={lead.media.width} height={lead.media.height} preload sizes="(min-width: 1000px) 65vw, 100vw" unoptimized />
             <div className="cover-shade" />
             <div className="cover-copy">
               <p className="kicker">1837 · The Niagara frontier</p>
-              <h2>A burning ship.<br />Two nations on the brink.</h2>
+              <h1>The night the <i>Caroline</i> burned</h1>
               <p>{lead.dek}</p>
-              <span className="cover-cta">Read the Caroline affair <span aria-hidden="true">↗</span><span>{readingMinutes(lead)} min read</span></span>
+              <span className="cover-cta">Read the Caroline affair <span aria-hidden="true">↗</span><span>{lead.minutes} min read</span></span>
             </div>
           </Link>
-          <p className="cover-image-credit"><a href={leadMedia.creditUrl} rel="noopener">{leadMedia.credit}</a></p>
+          <p className="cover-image-credit"><a href={lead.media.creditUrl} rel="noopener">{lead.media.credit}</a></p>
         </div>
         <aside id="editors-picks" className="editors-picks">
-          <div className="picks-heading"><p className="kicker">Worth getting lost in</p><h2>The editor’s shortlist.</h2></div>
+          <div className="picks-heading"><h2>Editors’ picks</h2></div>
           {picks.map((story) => (
-            <article className="shortlist-story" key={story.slug}>
-              <Link href={storyPath(story.slug)} className="shortlist-image" tabIndex={-1} aria-hidden="true">
-                <Image src={storyMedia[story.slug].src} alt="" width={storyMedia[story.slug].width} height={storyMedia[story.slug].height} unoptimized sizes="130px" />
-              </Link>
+            <Link className="shortlist-story" key={story.href} href={story.href} aria-label={story.title}>
+              <span className="shortlist-image">
+                <Image src={story.media.src} alt="" width={story.media.width} height={story.media.height} unoptimized sizes="130px" />
+              </span>
               <div>
-                <p className="kicker">{storyCollections[story.slug]}</p>
-                <h3><Link href={storyPath(story.slug)}>{story.title}</Link></h3>
-                <span className="read-time">{readingMinutes(story)} min read <span aria-hidden="true">↗</span></span>
+                <p className="kicker">{story.collection}</p>
+                <h3>{story.title}</h3>
+                <span className="read-time">{story.minutes} min read <span aria-hidden="true">↗</span></span>
               </div>
-            </article>
+            </Link>
           ))}
           <Link className="text-link shortlist-all" href="#stories">Explore all {stories.length} stories <span aria-hidden="true">↗</span></Link>
         </aside>
       </section>
-      <div className="editorial-strip">
-        <p>Stranger than fiction.<br className="mobile-break" /> Grounded in the record.</p>
-        <Link href="/about">How we tell these stories <span aria-hidden="true">↗</span></Link>
-      </div>
       <AdSlot />
-      <StoryArchive stories={previews} />
-      <section className="dossier-feature" aria-labelledby="dossier-title">
-        <div className="dossier-art">
-          <Image src={storyMedia["poyais-invented-country"].src} alt={storyMedia["poyais-invented-country"].alt} width={1600} height={806} unoptimized sizes="(min-width: 800px) 50vw, 100vw" />
-          <span>From the archive / Bank of Poyais, c. 1820s</span>
-        </div>
-        <div className="dossier-copy">
-          <p className="kicker">Go one layer deeper</p>
-          <h2 id="dossier-title">A country on paper.<br />A trail worth following.</h2>
-          <p>Meet Poyais: the country Gregor MacGregor sold to investors and settlers. Open the story, then follow the evidence into our annotated working file.</p>
-          <div><Link className="button-dark" href="/stories/poyais-invented-country">Read the story <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/dossier">Explore the working file ↗</Link></div>
-        </div>
-      </section>
-      <section className="journal-invite">
-        <p className="kicker">There is always another story</p>
-        <h2>Keep a little room<br />for curiosity.</h2>
-        <p>Follow Almost Lore in your feed reader.<br />New stories, whenever the archive gives one up.</p>
-        <a href="/feed.xml" className="button-dark">Follow the journal via RSS <span aria-hidden="true">↗</span></a>
-      </section>
+      <StoryArchive stories={stories.map(storyPreview)} />
+      {file && (
+        <section className="dossier-feature" aria-labelledby="dossier-title">
+          <div className="dossier-art">
+            <Image src={poyais.media.src} alt={poyais.media.alt} width={poyais.media.width} height={poyais.media.height} unoptimized />
+            <span>Bank of Poyais, c. 1820s · <a href={poyais.media.creditUrl}>{poyais.media.credit}</a></span>
+          </div>
+          <div className="dossier-copy">
+            <h2 id="dossier-title">{file.label}</h2>
+            <p>{file.note}</p>
+            <div>
+              <Link className="button-dark" href={poyais.href}>Read the free essay <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href={file.href}>See what’s inside <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

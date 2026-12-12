@@ -7,7 +7,7 @@ import { StoryCard } from "@/components/story-card";
 import { StoryTools } from "@/components/story-tools";
 import { articleJsonLd, faqPageJsonLd } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
-import { readingMinutes, stories, storyPath, type Story } from "@/lib/stories";
+import { readingMinutes, stories, storyPath, storyPreview, type Story } from "@/lib/stories";
 import { storyCollections } from "@/lib/stories/collections";
 import { storyGallery } from "@/lib/stories/gallery";
 import { storyLinks } from "@/lib/stories/links";
@@ -119,8 +119,8 @@ export function StoryArticle({ story }: { story: Story }) {
         </div>
       </div>
       <nav aria-label="More stories" className="more-stories">
-        <div className="section-heading"><div><p className="kicker">One more rabbit hole</p><h2>Stay a little longer.</h2></div><Link href="/#stories" className="text-link">All stories <span aria-hidden="true">↗</span></Link></div>
-        <div className="archive-grid">{others.map((item) => <StoryCard key={item.slug} story={{ slug: item.slug, title: item.title, dek: item.dek, yearLabel: item.yearLabel, collection: storyCollections[item.slug], minutes: readingMinutes(item), media: storyMedia[item.slug] }} />)}</div>
+        <div className="section-heading"><h2>More stories</h2><Link href="/#stories" className="text-link">All stories <span aria-hidden="true">↗</span></Link></div>
+        <div className="archive-grid">{others.map((item) => <StoryCard key={item.slug} story={storyPreview(item)} />)}</div>
       </nav>
     </article>
   );

@@ -14,7 +14,7 @@ export const poyaisStory: Story = {
   dossier: {
     href: "/dossier",
     label: "The Poyais working file",
-    note: "A separate printable dossier: the loan terms, the ship list, and the figures this essay will not adopt. The essay stays free.",
+    note: "The $9 printable file lists the terms of the 1822 loan, four ships by name, and competing estimates of how many people sailed and how many died. The essay is free.",
   },
   sections: [
     {

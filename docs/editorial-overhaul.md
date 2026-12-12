@@ -156,3 +156,13 @@ Local checks ran against the static export of that commit. `npm ci`, `npx playwr
 | Ops Worker | Unchanged |
 
 This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
+
+## Story-first homepage, 2026-12-12
+
+[PR #49](https://github.com/laqaer/almost-lore/pull/49) · [reader revision](https://github.com/laqaer/almost-lore/commit/198705db303a911993679f7cf8e8c85598f756aa) · [hosted checks](https://github.com/laqaer/almost-lore/pull/49/checks)
+
+Lead with the illustrated story, not an introduction to the publication. Keep the essay free and show the $9 file price before the reader follows the link. One image-and-title link per card leaves the image credit separate.
+
+Against main at 593d2a5, the cover moved from y=456 to 122 and the bottom of the read prompt from y=982 to 642 at 390 × 844. The prompt fit on 2 of 6 screens before and 6 of 6 after (320, 390, 768, 1024, 1440 and 1920 px wide). Local Chromium checks covered all 14 stories and 42 related cards. Build, lint, types, 20 browser tests, 15 unit tests, four local refund checks and the read-only production status check passed.
+
+These are layout and navigation results, not a readership or sales measurement ([#32](https://github.com/laqaer/almost-lore/issues/32)). See the PR for merge and live verification. The ops Worker and checkout are unchanged.

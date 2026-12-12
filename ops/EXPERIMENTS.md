@@ -42,6 +42,12 @@ E1 stays closed without demonstrated success, with its original 2026-10-17 05:22
 Use current measurements for the next title or internal-link repair. Do not restart the experiment or repeat account setup.
 No new story was added in this follow-up.
 
+### Pre-redesign search baseline, 2026-12-12
+
+[Search Console](https://app.openseo.so/p/cd37cdd7-bd46-45a4-83fd-ad493669cd90/search-performance) final web data, 2026-11-12 through 2026-12-09 Pacific: 78 impressions, zero clicks. Date and page totals agree. Nine essays had impressions; Darien accounted for 40, Pig War 11 and Poyais one. These are Google web results, not site visits or sales.
+
+Stored inspection of the homepage and all 14 essays found the homepage and 10 essays indexed with matching canonicals. Aqua Tofana and Aroostook were discovered but not indexed; Fashoda and Forgotten Scheme were unknown to Google. [Pig War](https://search.google.com/search-console/inspect?resource_id=sc-domain:almostlore.com&id=5wRZj3ClMT5xH4Oj7aJiCw) passed, last crawled November 27. Its first reported impression in the September 25–December 9 page-filtered series was November 7, not proof of its first indexing date. E1 remains closed without demonstrated success by October 17. This baseline predates [the homepage change](https://github.com/laqaer/almost-lore/pull/49).
+
 ## E2 — Poyais working file, $9 once
 
 - Hypothesis: A reader who wants the citable loan table, not another retelling, will pay $9 once for the printable working file.
