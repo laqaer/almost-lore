@@ -42,11 +42,13 @@ test("archive search, collections, and reset help readers find a story", async (
   await expect(archive).toBeInViewport();
   const cards = archive.getByRole("article");
   const total = await cards.count();
-  expect(total).toBeGreaterThan(3);
+  expect(total).toBe(stories.length);
+  await expect(cards.locator('a[href^="/stories/"]')).toHaveCount(total);
+  await expect(cards.locator('a[href^="https://"]')).toHaveCount(total);
 
   await archive.getByRole("searchbox", { name: "Search stories" }).fill("Poyais");
   await expect(cards).toHaveCount(1);
-  await expect(cards.getByRole("heading", { level: 3 }).getByRole("link")).toHaveAttribute("href", "/stories/poyais-invented-country");
+  await expect(cards.getByRole("link").filter({ has: page.getByRole("heading", { level: 3 }) })).toHaveAttribute("href", "/stories/poyais-invented-country");
   await archive.getByRole("searchbox", { name: "Search stories" }).fill("");
 
   for (const [label, path] of [
@@ -70,6 +72,20 @@ test("archive search, collections, and reset help readers find a story", async (
   await expect(archive.getByRole("searchbox", { name: "Search stories" })).toHaveValue("");
   await expect(archive.getByRole("button", { name: "All stories", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expectNoHorizontalOverflow(page);
+});
+
+test("the first screen offers a story and the paid file is distinct from the free essay", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const cover = page.getByRole("region", { name: "Featured stories" });
+  await expect(cover.getByRole("heading", { level: 1, name: /Caroline/ })).toBeInViewport({ ratio: 1 });
+  await expect(cover.getByText("Read the Caroline affair", { exact: false })).toBeInViewport({ ratio: 1 });
+  const offer = page.getByRole("region", { name: "The Poyais working file" });
+  await expect(offer.getByRole("link", { name: /free/i })).toHaveAttribute("href", "/stories/poyais-invented-country");
+  await expect(offer).toContainText("$9");
+  await offer.getByRole("link", { name: "See what’s inside" }).click();
+  await expect(page).toHaveURL(/\/dossier$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Poyais working file");
 });
 
 test("a reader opens the cover, copies its canonical link, and continues to another story", async ({ page, context, isMobile }, testInfo) => {
@@ -100,8 +116,8 @@ test("a reader opens the cover, copies its canonical link, and continues to anot
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: testInfo.outputPath("story.png"), fullPage: true });
-  const next = page.getByRole("navigation", { name: "More stories", exact: true }).getByRole("article").getByRole("heading", { level: 3 }).getByRole("link").first();
-  const title = await next.innerText();
+  const next = page.getByRole("navigation", { name: "More stories", exact: true }).getByRole("article").getByRole("link").filter({ has: page.getByRole("heading", { level: 3 }) }).first();
+  const title = await next.getByRole("heading").innerText();
   const href = await next.getAttribute("href");
   expect(href).not.toBe("/stories/caroline-affair");
   await next.click();
@@ -117,7 +133,7 @@ test("archival images load on the collection and an illustrated essay", async ({
 
   const archive = page.getByRole("region", { name: "Story archive" });
   await archive.getByRole("searchbox", { name: "Search stories" }).fill("Poyais");
-  await archive.getByRole("article").getByRole("heading", { level: 3 }).getByRole("link").click();
+  await archive.getByRole("article").getByRole("link").filter({ has: page.getByRole("heading", { level: 3 }) }).click();
   await expect(page).toHaveURL(/\/stories\/poyais-invented-country$/);
   await expectDeliveredImages(page);
   expect(await page.locator("main figure").count()).toBeGreaterThan(1);

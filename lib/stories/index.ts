@@ -1,3 +1,5 @@
+import { storyCollections } from "./collections";
+import { storyMedia } from "./media";
 import { aroostookWarStory } from "@/lib/stories/aroostook-war";
 import { aquaTofanaStory } from "@/lib/stories/aqua-tofana";
 import { balloonStory } from "@/lib/stories/balloon";
@@ -52,3 +54,15 @@ export function wordCount(story: Story): number {
 export function readingMinutes(story: Story): number {
   return Math.max(1, Math.round(wordCount(story) / 220));
 }
+
+export function storyPreview(story: Story) {
+  const { slug, title, dek, yearLabel } = story;
+  return {
+    href: storyPath(slug), title, dek, yearLabel,
+    collection: storyCollections[slug],
+    minutes: readingMinutes(story),
+    media: storyMedia[slug],
+  };
+}
+
+export type StoryPreview = ReturnType<typeof storyPreview>;
