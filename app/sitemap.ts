@@ -7,7 +7,8 @@ import { storyGallery } from "@/lib/stories/gallery";
 // `updated` is the day the page's content last changed. Pages reworked in the
 // 2026-09-27 pass carry that date; /terms was untouched and keeps the earlier one.
 const staticRoutes = [
-  { path: "/", priority: 1, updated: "2026-10-28" },
+  { path: "/", priority: 1, updated: "2026-12-12" },
+  { path: "/history-books", priority: 0.8, updated: "2026-12-12" },
   { path: "/about", priority: 0.6, updated: "2026-09-27" },
   { path: "/contact", priority: 0.6, updated: "2026-09-27" },
   { path: "/now", priority: 0.6, updated: "2026-09-27" },

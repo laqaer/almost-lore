@@ -7,7 +7,7 @@ export const forgottenSchemeStory: Story = {
   hook: "One car. One block. A giant blower. New York’s future arrived early and stayed small.",
   yearLabel: "1869–1873",
   published: "2026-09-11",
-  updated: "2026-10-28",
+  updated: "2026-12-12",
   sourcesNote:
     "This essay is original prose. The demonstration line is a matter of public record: Scientific American’s own pages, New York newspaper coverage of the 1870 opening, the company’s legislative fight, and the 1912 rediscovery during later subway work. The night-and-secrecy version of the digging is the popular story; later local historians have put more weight on property-owner opposition and the Panic of 1873 than on a single duel with Boss Tweed. Both layers are labeled.",
   sections: [
@@ -45,6 +45,22 @@ export const forgottenSchemeStory: Story = {
         "The near-miss worth keeping is not “New York could have been Paris in 1871.” Pneumatic propulsion on a five-mile Broadway line was itself an unproven leap; later subways used rails and electricity, not a blower at Warren Street. The miss is narrower and better documented. A working demonstration existed under the city’s best-known street, a legislature eventually offered a path to grow it, and the path closed for reasons that were political and financial rather than geological. Thirty-four years later the same island opened a subway that looked, to a passenger, like the future Beach had been selling — only louder, longer, and owned by a different set of names.",
         "If you came here from a sentence about a secret subway under Broadway, keep the block of tube and give back the cartoon. The almost was not a lost golden age. It was a one-block proof that the ground would take a car, and a city that took another generation to want the rest.",
       ],
+    },
+  ],
+  furtherReading: [
+    {
+      title: "The Secret Subway",
+      author: "Shana Corey",
+      href: "https://www.amazon.com/s?k=The+Secret+Subway+Shana+Corey+book&tag=laqaer-20",
+      note: "An illustrated retelling of Alfred Ely Beach’s demonstration, for reading with children. Compare the drawings with the 1870 engraving in the essay.",
+      publisherUrl: "https://www.penguinrandomhouse.com/books/216053/the-secret-subway-by-shana-corey-illustrated-by-red-nose-studio/",
+    },
+    {
+      title: "The Great Bridge",
+      author: "David McCullough",
+      href: "https://www.amazon.com/s?k=The+Great+Bridge+David+McCullough+book&tag=laqaer-20",
+      note: "Another New York engineering project of the same era, this time on the skyline. Why did the Brooklyn Bridge find a way forward when Beach’s tunnel did not?",
+      publisherUrl: "https://www.simonandschuster.com/books/The-Great-Bridge/David-McCullough/9780671457112",
     },
   ],
 };

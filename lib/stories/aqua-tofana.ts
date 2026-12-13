@@ -8,7 +8,7 @@ export const aquaTofanaStory: Story = {
   hook: "The famous body count is part of the legend. The trial is in the archive.",
   yearLabel: "1633–1659",
   published: "2026-09-11",
-  updated: "2026-12-03",
+  updated: "2026-12-12",
   sourcesNote:
     "This essay is original prose. It follows the public scholarly reconstruction of the Palermo and Rome poison cases — especially work that uses the 1659 notarial transcript and related Roman archival material — and it treats nineteenth-century retellings as retellings. We have not claimed to re-transcribe sealed files. Where historians still disagree on kinship, recipe, and victim counts, the disagreement stays visible.",
   sections: [
@@ -53,6 +53,15 @@ export const aquaTofanaStory: Story = {
         "None of this makes Aqua Tofana wholesome. A slow poison sold through intermediaries, in a city where a wife had few legal exits, is already a dark enough public fact. The leftover myth is the part that turns those women into a single legendary chemist and their clients into a statistic. That is a different product. It is closer to a cautionary tale about female conspiracy than to a reading of a notarial hand.",
         "If you arrived from a sentence about six hundred corpses and a cosmetic vial, the honest remainder is smaller and stranger. A Palermo execution in 1633. A Roman woman later called Tofana who, on the better reconstruction, died in bed in 1651. A 1659 prosecution that did hang people, did frighten a government, and did leave a transcript long enough that popes preferred it shut. The almost, here, is not that the poison missed. It is that the legend missed the file, and then spent two centuries pretending the file had never been the point.",
       ],
+    },
+  ],
+  furtherReading: [
+    {
+      title: "The Royal Art of Poison",
+      author: "Eleanor Herman",
+      href: "https://www.amazon.com/s?k=The+Royal+Art+of+Poison+Eleanor+Herman+book&tag=laqaer-20",
+      note: "A wider history of suspicion at European courts. Read it alongside the Roman trial record as context for the rumors, not as proof of them.",
+      publisherUrl: "https://us.macmillan.com/books/9781250140876/theroyalartofpoison/",
     },
   ],
   faq: [

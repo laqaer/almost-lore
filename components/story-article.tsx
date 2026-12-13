@@ -110,8 +110,8 @@ export function StoryArticle({ story }: { story: Story }) {
                     <p>By {book.author}</p>
                     <p className="mt-2">{book.note}</p>
                     <a href={book.href} rel="sponsored nofollow noopener" target="_blank"
-                      aria-label={`View ${book.title} on Amazon`}>
-                      View on Amazon <span aria-hidden="true">↗</span>
+                      aria-label={book.publisherUrl ? `Search Amazon for ${book.title}` : `View ${book.title} on Amazon`}>
+                      {book.publisherUrl ? "Search Amazon" : "View on Amazon"} <span aria-hidden="true">↗</span>
                     </a>
                   </li>
                 ))}
@@ -138,6 +138,7 @@ export function StoryArticle({ story }: { story: Story }) {
         </div>
       </div>
       <nav aria-label="More stories" className="more-stories">
+        <Link className="shelf-invite" href="/history-books">Explore the history bookshelf <span aria-hidden="true">→</span></Link>
         <div className="section-heading"><h2>More stories</h2><Link href="/#stories" className="text-link">All stories <span aria-hidden="true">↗</span></Link></div>
         <div className="archive-grid">{others.map((item) => <StoryCard key={item.slug} story={storyPreview(item)} />)}</div>
       </nav>
