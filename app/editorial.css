@@ -224,3 +224,10 @@
   .archive-card:focus-within img, .shortlist-story:focus-within img { transform: scale(1.045); }
   .cover-link:focus-visible > img { transform: scale(1.035); }
 }
+
+.story-byline .book-jump { color: var(--color-teal); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; font-size: 13px; }
+.book-list { scroll-margin-top: 32px; font-size: 15px; }
+.book-list .kicker { margin-bottom: 8px; }
+.book-list h3 { font: 400 24px/1.25 var(--font-serif); color: var(--color-ink); }
+.book-list li + li { border-top: 1px solid var(--color-rule); padding-top: 24px; }
+.book-list li a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
