@@ -282,3 +282,5 @@
   .shelf-lead,.shelf-story { grid-template-columns:1fr; gap:1.6rem; }
   .shelf-story { padding:1.8rem 0; }
 }
+
+.reading-desk .pocket-watch { width: 3rem; height: auto; display: block; margin-bottom: 0.65rem; }

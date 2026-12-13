@@ -55,7 +55,7 @@ export default function HomePage() {
         </aside>
       </section>
       <section className="reading-desk" aria-label="Reading room">
-        <h2>From the bookshelf</h2>
+        <h2><Image src="/pocket-watch.webp" alt="" width={220} height={260} unoptimized className="pocket-watch" />From the bookshelf</h2>
         <p>Two ships wrecked in 1741. Two crews with very different accounts of survival. Read Bering’s winter alongside <i>The Wager</i>.</p>
         <Link href="/history-books#bering-island-winter">See the pairing →</Link>
         <Link href="/history-books">All 20 books →</Link>
