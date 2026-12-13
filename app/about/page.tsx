@@ -1,3 +1,4 @@
+import { adsRunnableConfig } from "@/lib/ads";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
@@ -70,7 +71,7 @@ export default function AboutPage() {
         <h2>How the site is funded</h2>
         <p>{fundingNote}</p>
         <p>
-          There are no display ads on the site today. See{" "}
+          {adsRunnableConfig() ? "Google AdSense helps fund the essays." : "Display ads are off."} See{" "}
           <Link href="/privacy">privacy</Link> for what a small editorial site collects, including
           the Amazon book links named above.
         </p>

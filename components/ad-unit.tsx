@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 declare global {
   interface Window {
     adsbygoogle?: unknown[];
+    googlefc?: { callbackQueue?: { CONSENT_DATA_READY: () => void }[] };
   }
 }
 
@@ -25,19 +26,23 @@ export function AdUnit({ client, slot }: AdUnitProps) {
   useEffect(() => {
     const ins = insRef.current;
     if (!ins || requested.current) return;
-    // Skip a unit AdSense already filled, e.g. a StrictMode effect re-run.
-    if (ins.getAttribute("data-adsbygoogle-status")) {
-      requested.current = true;
-      return;
-    }
+    const fc = (window.googlefc ??= {});
+    const queue = (fc.callbackQueue ??= []);
+    let mounted = true;
 
-    requested.current = true;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // A vendor failure must not take the page down; leave the slot as-is.
-      requested.current = false;
-    }
+    // Readiness is not a grant. AdSense applies Google's published CMP choices.
+    queue.push({
+      CONSENT_DATA_READY() {
+        if (!mounted || requested.current || ins.hasAttribute("data-adsbygoogle-status")) return;
+        requested.current = true;
+        try {
+          (window.adsbygoogle ??= []).push({});
+        } catch {
+          requested.current = false;
+        }
+      },
+    });
+    return () => { mounted = false; };
   }, [client, slot]);
 
   return (

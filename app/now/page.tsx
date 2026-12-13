@@ -73,8 +73,7 @@ export default function NowPage() {
           The newest longform is <a href={storyPath(newest.slug)}>{newest.title}</a>. The
           Poyais essay now points at a separate working file. That file is $9 only when the
           dossier page says card checkout is open. There is no newsletter and no account. Some
-          essays link to books on Amazon; the about and privacy pages say so. If display ads are
-          added later to cover hosting, those pages will say so.
+          essays link to books on Amazon; the about and privacy pages say so. See the <a href="/privacy">privacy policy</a> for our current advertising settings.
         </p>
 
         <h2>Contact</h2>

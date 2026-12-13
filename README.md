@@ -76,18 +76,11 @@ The [editorial release record](docs/editorial-overhaul.md) contains the deployed
 The root Wrangler configuration supports static export compatibility only. Never use it to deploy the ops Worker.
 The website and `almost-lore-ops` deploy separately. Read [ops/STATE.md](ops/STATE.md) before changing production operations.
 
-## ads.txt
+## AdSense
 
-`/ads.txt` is written at build time from `NEXT_PUBLIC_ADSENSE_PUB_ID`. Leave it unset and the file is one comment:
-
-```
-# Almost Lore ads.txt — AdSense publisher line added after approval.
-```
-
-After AdSense approval, set that variable to the publisher id (`pub-` plus 10–20 digits) and rebuild. The file becomes one line: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Any other value keeps the comment.
-
-Ad markup uses the separate `NEXT_PUBLIC_ADS_PUBLISHER_ID` and `NEXT_PUBLIC_ADS_SLOT` values.
-Configuration does not enable ad delivery while the certified consent platform remains absent.
+1. [Owner setup #52](https://github.com/laqaer/almost-lore/issues/52): use the publisher’s AdSense account and add `almostlore.com`. For [site review](https://support.google.com/adsense/answer/7584263), set only `NEXT_PUBLIC_ADS_PUBLISHER_ID` to the public `ca-pub-` ID with 16 digits and rebuild. Confirm the HTML `google-adsense-account` tag and [/ads.txt](https://almostlore.com/ads.txt) match, then request review. The older `NEXT_PUBLIC_ADSENSE_PUB_ID` seller setting is optional; conflicting values suppress both. Neither verification method activates ads.
+2. After Google marks the site Ready, create a responsive display unit. Leave Auto ads off. Publish the applicable European and US state messages in AdSense Privacy & messaging with withdrawal controls. The [AdSense tag loads Google's messages](https://developers.google.com/funding-choices/fc-api-docs); the manual units wait for consent data, not a presumed grant. Confirm the published configuration before changing the source gate in `lib/ads.ts`.
+3. Set `NEXT_PUBLIC_ADS_SLOT` and `NEXT_PUBLIC_ADS_ENABLED=true` for production. Rebuild and check consent, refusal, withdrawal, navigation and real delivery without clicking ads. Only the homepage and essays should have units. To stop serving, unset the enable flag and rebuild. Review, ad impressions and earnings are separate outcomes.
 
 ## IndexNow
 

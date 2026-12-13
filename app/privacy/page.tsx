@@ -1,10 +1,11 @@
+import { adsRunnableConfig } from "@/lib/ads";
 import type { Metadata } from "next";
 import { openGraphImage, twitterWithImage } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const title = "Privacy policy";
 const description =
-  "Privacy policy for Almost Lore, a small editorial site. No accounts. Advertising is not active; providers and data use would be named here first.";
+  "How Almost Lore handles support requests, payments, advertising and Amazon book links.";
 
 export const metadata: Metadata = {
   title,
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
   return (
     <article className="folio">
       <h1 className="folio-title">Privacy policy</h1>
-      <p className="colophon">Last updated 2026-10-15.</p>
+      <p className="colophon">Last updated 2026-12-12.</p>
       <div className="prose-page mt-8">
         <p>
           Almost Lore ({site.domain}) is a small editorial site published by {site.publisher}.
@@ -67,11 +68,27 @@ export default function PrivacyPage() {
 
         <h2>Advertising</h2>
         <p>
-          Display advertising is not currently active. Some essays include links to books on
-          Amazon. As an Amazon Associate, Almost Lore earns from qualifying purchases. Opening
-          one of those links sends the request to Amazon; Almost Lore does not receive your
-          Amazon account or payment details. If display advertising is introduced, this page
-          will name the provider before any ad tag is served.
+          {adsRunnableConfig()
+            ? "We use Google AdSense on the homepage and in essays."
+            : "Display ads are off. We plan to use Google AdSense on the homepage and in essays."}
+        </p>
+        <p>
+          When ads are on, Google and its advertising partners may receive your IP address,
+          browser information and the page address. They may use cookies or similar identifiers
+          to measure ads and, where permitted, personalize them based on visits to this and
+          other sites. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.
+        </p>
+        <p>
+          Where Google shows a consent message, use the privacy and cookie settings link
+          to change your choice. You can also opt out of personalized Google ads in{" "}
+          <a href="https://myadcenter.google.com/">My Ad Center</a> and manage participating
+          vendors at <a href="https://optout.aboutads.info/">YourAdChoices</a>.
+        </p>
+        <h2>Book links and purchases</h2>
+        <p>
+          Some essays include links to books on Amazon. As an Amazon Associate, Almost Lore
+          earns from qualifying purchases. Opening one of those links sends the request to
+          Amazon; Almost Lore does not receive your Amazon account or payment details.
         </p>
         <p>
           The essays are free. The Poyais working file is a separate $9 download when checkout

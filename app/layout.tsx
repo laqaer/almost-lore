@@ -1,3 +1,4 @@
+import { adsensePublisherId } from "@/lib/ads";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Newsreader, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
@@ -38,7 +39,10 @@ export const viewport: Viewport = {
   ],
 };
 
+const publisherId = adsensePublisherId();
+
 export const metadata: Metadata = {
+  other: publisherId ? { "google-adsense-account": `ca-${publisherId}` } : {},
   metadataBase: new URL(siteUrl()),
   title: {
     default: title,
