@@ -23,7 +23,8 @@ function storyContents(story: Story) {
     if (!section.heading) continue;
     links.push({ href: `#section-${index}`, label: section.heading });
   }
-  links.push({ href: "#sources", label: "Sources & further reading" });
+  links.push({ href: "#sources", label: "Sources" });
+  if (story.furtherReading?.length) links.push({ href: "#books", label: "Further reading: books" });
   if (story.faq) links.push({ href: "#faq", label: "Questions" });
   return links;
 }
@@ -52,14 +53,19 @@ export function StoryArticle({ story }: { story: Story }) {
         {story.summary ? <p className="story-summary">{story.summary}</p> : null}
         <div className="story-byline">
           <span>By the Almost Lore editors</span><span>{readingMinutes(story)} min read</span>
+          {story.furtherReading?.length ? (
+            <a className="book-jump" href="#books">
+              {story.furtherReading.length === 1 ? "Book on this story" : "Books on this story"} ↓
+            </a>
+          ) : null}
           <time dateTime={story.updated}>Updated {story.updated}</time><StoryTools url={url} />
         </div>
       </header>
       {story.sourceBook ? <aside className="source-book" aria-labelledby="source-book-label">
         <p id="source-book-label" className="kicker">Source book</p>
-        <p><a href={story.sourceBook.href} rel="sponsored nofollow noopener" target="_blank">{story.sourceBook.title}</a>{" — "}{story.sourceBook.author}</p>
+        <p className="text-ink-soft">As an Amazon Associate, Almost Lore earns from qualifying purchases.</p>
+        <p><a href={story.sourceBook.href} rel="sponsored nofollow noopener" target="_blank">{story.sourceBook.title}</a>{" — "}{story.sourceBook.author} · Amazon</p>
         <p>{story.sourceBook.note}</p>
-        <p className="mt-4 text-ink-faint">As an Amazon Associate, Almost Lore earns from qualifying purchases.</p>
       </aside> : null}
       <figure className="story-hero">
         <Image src={media.src} alt={media.alt} width={media.width} height={media.height} preload sizes="(min-width: 1100px) 1000px, 100vw" unoptimized />
@@ -93,12 +99,25 @@ export function StoryArticle({ story }: { story: Story }) {
             {story.dossier ? <p className="mt-4"><strong>Working file. </strong>{story.dossier.note}{" "}<Link href={story.dossier.href}>{story.dossier.label}</Link></p> : null}
           </aside>
           {links.length > 0 ? <aside className={`story-source-block${story.furtherReading?.length ? "" : " static-aside"}`}><p className="kicker">In the record</p><ul>{links.map((link) => <li key={link.href}><a href={link.href} rel="noopener" target="_blank">{link.label}</a>{" — "}{link.note}</li>)}</ul></aside> : null}
-          {story.furtherReading?.length ? <aside className="story-source-block static-aside">
-            <p className="kicker">Further reading</p>
-            <ul>{story.furtherReading.map((book) => <li key={book.href}><a href={book.href} rel="sponsored nofollow noopener" target="_blank">{story.holidayPriceCheck ? "Check today’s price" : book.title}</a>{story.holidayPriceCheck ? <>{" — "}{book.title}</> : null}{" — "}{book.author}<span className="mt-1 block">{book.note}</span></li>)}</ul>
-            {story.holidayPriceCheck ? <p>Holiday prices change daily, so check today’s price on Amazon.</p> : null}
-            <p className="mt-4 text-ink-faint">As an Amazon Associate, Almost Lore earns from qualifying purchases.</p>
-          </aside> : null}
+          {story.furtherReading?.length ? (
+            <aside id="books" aria-labelledby="books-heading" className="story-source-block static-aside book-list">
+              <h2 id="books-heading" className="kicker">Further reading</h2>
+              <p>As an Amazon Associate, Almost Lore earns from qualifying purchases.</p>
+              <ul>
+                {story.furtherReading.map((book) => (
+                  <li key={book.href}>
+                    <h3>{book.title}</h3>
+                    <p>By {book.author}</p>
+                    <p className="mt-2">{book.note}</p>
+                    <a href={book.href} rel="sponsored nofollow noopener" target="_blank"
+                      aria-label={`View ${book.title} on Amazon`}>
+                      View on Amazon <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
           {story.faq ? (
             <>
               <aside id="faq" className="story-source-block static-aside">

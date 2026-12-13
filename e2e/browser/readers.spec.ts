@@ -319,3 +319,19 @@ test("the Venezuela essay shows its source book once, above the body", async ({ 
   await expect(page.getByRole("complementary", { name: "Source book" })).toHaveCount(0);
   await expect(page.locator('a[href="https://www.amazon.com/dp/0817351582?tag=laqaer-20"]')).toHaveCount(1);
 });
+
+test("the Darien byline reaches both disclosed books without visiting the retailer", async ({ page }) => {
+  await page.goto("/stories/darien-scheme");
+  await page.getByRole("link", { name: /Books on this story/ }).click();
+  const shelf = page.getByRole("complementary", { name: "Further reading" });
+  await expect(shelf).toBeInViewport();
+  await expect(shelf).toContainText("As an Amazon Associate, Almost Lore earns from qualifying purchases.");
+  await expect(shelf.getByRole("link")).toHaveCount(2);
+  for (const book of darienStory.furtherReading!) {
+    const link = shelf.getByRole("link", { name: `View ${book.title} on Amazon`, exact: true });
+    await expect(link).toHaveAttribute("href", book.href);
+    await expect(link).toHaveAttribute("rel", "sponsored nofollow noopener");
+    await expect(shelf).toContainText(book.note);
+  }
+  await expectNoHorizontalOverflow(page);
+});
