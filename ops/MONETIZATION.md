@@ -87,3 +87,9 @@ Angle rules:
 ## Data limitations
 
 No OpenSEO tools were available and the account has 0 credits, so no paid keyword, SERP, or backlink API data appears here. Prospect URLs and contact addresses were verified by fetching the pages directly on 2026-09-27. No traffic, revenue, or ranking numbers are stated, because none are measured.
+
+### Book navigation, December 12
+
+[Source revision](https://github.com/laqaer/almost-lore/commit/71bd5812b5afa206e72e362c628203c861eb8e2c) adds a byline jump and a table-of-contents entry on the nine essays with reading lists. The Venezuela essay keeps its one source book. All 13 destinations and the Associates tag are unchanged. Title and author now come before the store link, without a holiday price pitch. The Darien heading and summary also changed. No new essay, tracker or payment integration. This is separate from E1 and E2.
+
+Local checks: npm test, lint, typecheck, build, test:e2e (desktop and mobile, including the Darien jump), test:e2e:refunds, test:e2e:ops. The last check reads the live operations summary, not earnings. The static site deploys via Vercel; no ops Worker deployment. The source link is not a production receipt. No separate issue.
