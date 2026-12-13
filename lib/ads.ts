@@ -33,19 +33,15 @@ export function publisherIdFromClient(client: string): string | null {
   return CLIENT_RE.test(client) ? client.replace(/^ca-/, "") : null;
 }
 
-/** ads.txt accepts only `pub-` plus 10–20 digits. Anything else stays a comment. */
-const ADSENSE_PUB_RE = /^pub-\d{10,20}$/;
-
 export const ADS_TXT_PLACEHOLDER =
   "# Almost Lore ads.txt — AdSense publisher line added after approval.";
 
-/**
- * The ads.txt publisher id from `NEXT_PUBLIC_ADSENSE_PUB_ID`, or null.
- * Separate from the `ca-pub-` client id that gates ad markup.
- */
+// Keep the legacy ads.txt setting usable, but never advertise two different accounts.
 export function adsensePublisherId(): string | null {
-  const raw = env("NEXT_PUBLIC_ADSENSE_PUB_ID");
-  return ADSENSE_PUB_RE.test(raw) ? raw : null;
+  const client = env("NEXT_PUBLIC_ADS_PUBLISHER_ID");
+  const seller = env("NEXT_PUBLIC_ADSENSE_PUB_ID");
+  const id = publisherIdFromClient(client || `ca-${seller}`);
+  return seller && seller !== id ? null : id;
 }
 
 /** One comment while unset or invalid; one seller line once a real id is set. */
@@ -64,10 +60,10 @@ export function adsConfig(): AdsConfig {
 
   const client = env("NEXT_PUBLIC_ADS_PUBLISHER_ID");
   const slot = env("NEXT_PUBLIC_ADS_SLOT");
-  const publisherId = publisherIdFromClient(client);
+  const publisherId = adsensePublisherId();
 
   // A missing or malformed publisher ID or slot keeps ads off. We never invent one.
-  if (!publisherId || !SLOT_RE.test(slot)) return off;
+  if (!publisherId || !client || !SLOT_RE.test(slot)) return off;
 
   return { enabled: true, client, publisherId, slot };
 }

@@ -106,3 +106,22 @@ test("ads.txt is comment-only until a valid AdSense publisher id is set", () => 
     );
   });
 });
+
+test("one client ID verifies the site and names the same seller without serving ads", () => {
+  withEnv({ NEXT_PUBLIC_ADS_PUBLISHER_ID: "ca-pub-1234567890123456" }, () => {
+    assert.equal(adsTxtBody(), "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n");
+    assert.equal(adsRunnableConfig(), null);
+  });
+});
+
+test("conflicting publisher settings fail closed for both verification and delivery", () => {
+  withEnv({
+    NEXT_PUBLIC_ADS_PUBLISHER_ID: "ca-pub-1234567890123456",
+    NEXT_PUBLIC_ADSENSE_PUB_ID: "pub-9876543210987654",
+    NEXT_PUBLIC_ADS_ENABLED: "true",
+    NEXT_PUBLIC_ADS_SLOT: "1234567890",
+  }, () => {
+    assert.equal(adsTxtBody(), ADS_TXT_PLACEHOLDER + "\n");
+    assert.equal(adsConfig().enabled, false);
+  });
+});
