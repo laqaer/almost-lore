@@ -231,3 +231,22 @@
 .book-list h3 { font: 400 24px/1.25 var(--font-serif); color: var(--color-ink); }
 .book-list li + li { border-top: 1px solid var(--color-rule); padding-top: 24px; }
 .book-list li a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+.source-practice {
+  border-block: 1px solid var(--color-rule);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background: var(--color-card);
+}
+.source-practice .kicker { font: 600 .8rem/1.4 var(--font-sans); }
+.prose-page .source-practice h2 { margin-top: .55rem; }
+.source-practice ol { margin-block: 1rem; list-style: decimal; padding-inline-start: 1.4em; }
+.source-practice li::marker { color: var(--color-rust); font-weight: 600; }
+.source-practice li + li { margin-top: .6rem; }
+.source-practice summary {
+  cursor: pointer;
+  color: var(--color-teal);
+  border-top: 1px solid var(--color-rule);
+  padding-block: .8rem;
+  font: 600 1rem/1.45 var(--font-sans);
+}
+.source-practice summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

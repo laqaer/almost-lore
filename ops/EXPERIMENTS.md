@@ -78,3 +78,10 @@ Neither original success branch is established by these observations. The zero-c
 Retain the original metric and window when recovering the missing counts. Exclude owner purchases from customer-demand evidence.
 Track the measurement repair in [issue #32](https://github.com/laqaer/almost-lore/issues/32).
 The [evaluation evidence](../docs/evidence/2026-11-14/execution.json) records the snapshot, checks, and exact access failure.
+
+## E3 — The discussion leader’s reference
+
+- Registered December 12, 2026. Keep the E2 window and November evaluation above unchanged. The original period now has zero matched live starts in the available processor read. This is a bounded observation, not evidence of uninterrupted availability, account coverage or zero visitors. The scheduled reporting gap in [#32](https://github.com/laqaer/almost-lore/issues/32) remains independent.
+- Test a different use for the file: a teacher or reading-group leader can try a ten-minute source exercise for free, then use the existing $9 file to prepare a second discussion. The essay, source list, price, payment route, file, delivery and refund policy do not change. No contact collection or new advertising.
+- Start on the first full Pacific day after the public exercise, open Checkout control and production status are verified. Window: 14 complete open days. Exclude documented downtime. Recheck distribution after seven days. Use actual dated live sessions with matching product metadata, not a rolling summary added to itself. Exclude QA, owner activity and refunds. No provider read means inconclusive, not zero.
+- Success: one fulfilled, non-owner purchase in that period. Three outside starts without payment trigger a payment and delivery check. With zero starts, stop extending this reference and test a different distribution channel before making another file. Traffic alone is not sales. Roll back by reverting the classroom offer revision; no payment migration is involved.

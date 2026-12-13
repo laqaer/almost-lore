@@ -5,7 +5,7 @@ import { openGraphImage, twitterWithImage } from "@/lib/metadata";
 
 const title = "The Poyais working file";
 const description =
-  "A $9 printable source dossier for the Almost Lore essay on Gregor MacGregor’s Poyais loan. The essay stays free. Checkout is shown only when card payments are actually open.";
+  "Try a free ten-minute Poyais source exercise for a class or reading group. The optional $9 printable reference covers the 1822 loan, four ships and the disputed counts.";
 
 export const metadata: Metadata = {
   title,
@@ -32,16 +32,46 @@ export default function DossierPage() {
       </h1>
       <div className="prose-page mt-8">
         <p>
-          The essay{" "}
-          <Link href="/stories/poyais-invented-country">Poyais: the country that existed on paper</Link>{" "}
-          stays free. This is the separate file: a printable dossier for someone who wants the
-          loan mechanics and the figures the essay refuses to flatten.
+          For teachers and reading groups. Read the{" "}
+          <Link href="/stories/poyais-invented-country">free Poyais essay</Link>, then try this
+          exercise together. You only need the essay and a sheet of paper.
+        </p>
+        <section className="source-practice" aria-labelledby="source-question">
+          <p className="kicker">Free exercise · 10 minutes</p>
+          <h2 id="source-question">What can a loan notice prove?</h2>
+          <p>
+            A London investor sees a loan offered in the name of Poyais.
+            Does that mean a settler will find a working port when the ship arrives?
+          </p>
+          <ol>
+            <li><strong>2 minutes.</strong> Write down one claim the loan notice supports and one it cannot establish.</li>
+            <li><strong>5 minutes.</strong> In pairs, pick a second source to check the port. Who made it, and did they have a stake in selling the loan?</li>
+            <li><strong>3 minutes.</strong> Compare answers. What would make you change your mind?</li>
+          </ol>
+          <details>
+            <summary>Compare with the leader’s notes</summary>
+            <p>
+              The notice shows that someone advertised a loan. It cannot show what was on
+              the coast. A dated ship’s log describing a landing would speak more directly
+              to that question. A guidebook repeating the promoter’s claims would not
+              give you a second, independent witness.
+            </p>
+          </details>
+        </section>
+        <h2>Want the figures for a second round?</h2>
+        <p>
+          Ask why accounts disagree about how many people sailed. The optional working file
+          puts four ships, the competing estimates and their citations in one place for the
+          discussion leader. It also sets out the terms of the 1822 loan.
         </p>
         <p>
           <strong>Price, when checkout is open:</strong> $9 USD, once. Not a subscription. You
           get an HTML file you can open or print: a reading aid, not a transcript pulled from the
           archive itself.
         </p>
+
+        <CheckoutNotice />
+        <p><a href="#refunds">Read the refund terms</a></p>
 
         <h2>What is in the file</h2>
         <ul>
@@ -74,9 +104,7 @@ export default function DossierPage() {
           <li>A subscription, an account, or a newsletter. None comes with it.</li>
         </ul>
 
-        <h2>Checkout</h2>
-        <CheckoutNotice />
-        <p>
+        <p id="refunds">
           Refunds: 14 days, via the <Link href="/support">support form</Link>, if the file is
           not the dossier described on this page or the download fails after a successful
           charge. The <Link href="/terms">terms</Link> are the whole policy.{" "}
