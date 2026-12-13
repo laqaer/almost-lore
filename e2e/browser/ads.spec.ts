@@ -1,5 +1,8 @@
+import { loadEnvConfig } from "@next/env";
 import { expect, test } from "@playwright/test";
 import { adsensePublisherId, adsRunnableConfig, adsTxtBody } from "../../lib/ads";
+
+loadEnvConfig(process.cwd(), false);
 
 test("AdSense verification and ad delivery stay separate", async ({ page, request }) => {
   const seller = adsensePublisherId();
