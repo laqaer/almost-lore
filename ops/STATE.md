@@ -1,6 +1,6 @@
 # Almost Lore — operating state
 
-Updated: 2026-11-14
+Updated: 2026-12-12
 
 ## E2 Evaluation Attempt, 2026-11-14
 
@@ -184,7 +184,7 @@ Track the incorrect cron-only assertion and missing scheduled-run evidence in [i
 Use only fresh Stripe-backed summaries, with the accounting limits above. Do not treat historical pre-activation zeros as current sales evidence.
 E1 is closed, and indexing is now measurable through OpenSEO. Use that evidence for the next title or internal-link repair.
 Keep E1's original deadline and unsuccessful outcome. Read the current measurement record above before adding story volume.
-E2's November 14 evaluation is inconclusive. Recover its original-window checkout counts as recorded above.
+The later bounded E2 read and [verified E3 window](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) supersede the November follow-up. Check distribution December 20 and evaluate after 14 complete open days.
 Sales tax configuration remains unverified.
 
 ## 2026-12-12 — Source activity
