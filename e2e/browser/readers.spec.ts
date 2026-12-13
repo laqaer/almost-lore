@@ -83,9 +83,38 @@ test("the first screen offers a story and the paid file is distinct from the fre
   const offer = page.getByRole("region", { name: "The Poyais working file" });
   await expect(offer.getByRole("link", { name: /free/i })).toHaveAttribute("href", "/stories/poyais-invented-country");
   await expect(offer).toContainText("$9");
+  await expect(offer).toContainText("free ten-minute exercise");
   await offer.getByRole("link", { name: "See what’s inside" }).click();
   await expect(page).toHaveURL(/\/dossier$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Poyais working file");
+});
+
+test("a group can use the exercise while payments are paused, and see the existing offer when open", async ({ page }) => {
+  let paused = true;
+  const checkoutRequests: string[] = [];
+  await page.route("**/api/checkout", (route) => {
+    checkoutRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.route("**/api/status", (route) => route.fulfill({ json: { stripeConfigured: true, paused } }));
+  await page.goto("/dossier");
+  const exercise = page.getByRole("region", { name: "What can a loan notice prove?" });
+  await expect(exercise.getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByText(/Checkout is paused/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Pay .9/ })).toHaveCount(0);
+  const notes = exercise.getByText(/The notice shows/);
+  await expect(notes).toBeHidden();
+  await exercise.locator("summary").press("Enter");
+  await expect(notes).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  paused = false;
+  await page.reload();
+  const form = page.locator('form[action="/api/checkout"]');
+  await expect(form.getByRole("button", { name: "Pay $9 and continue to checkout" })).toBeVisible();
+  await expect(form.locator('input[name="product"]')).toHaveValue("poyais-working-file");
+  await page.getByRole("link", { name: "Read the refund terms" }).click();
+  await expect(page.locator("#refunds")).toBeInViewport();
+  expect(checkoutRequests).toHaveLength(0);
 });
 
 test("a reader opens the cover, copies its canonical link, and continues to another story", async ({ page, context, isMobile }, testInfo) => {
