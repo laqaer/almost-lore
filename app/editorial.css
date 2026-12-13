@@ -239,7 +239,8 @@
 }
 .source-practice .kicker { font: 600 .8rem/1.4 var(--font-sans); }
 .prose-page .source-practice h2 { margin-top: .55rem; }
-.source-practice ol { margin-block: 1rem; }
+.source-practice ol { margin-block: 1rem; list-style: decimal; padding-inline-start: 1.4em; }
+.source-practice li::marker { color: var(--color-rust); font-weight: 600; }
 .source-practice li + li { margin-top: .6rem; }
 .source-practice summary {
   cursor: pointer;

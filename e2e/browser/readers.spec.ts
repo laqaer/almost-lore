@@ -100,6 +100,7 @@ test("a group can use the exercise while payments are paused, and see the existi
   await page.goto("/dossier");
   const exercise = page.getByRole("region", { name: "What can a loan notice prove?" });
   await expect(exercise.getByRole("listitem")).toHaveCount(3);
+  await expect(exercise.getByRole("list")).toHaveCSS("list-style-type", "decimal");
   await expect(page.getByText(/Checkout is paused/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Pay .9/ })).toHaveCount(0);
   const notes = exercise.getByText(/The notice shows/);
