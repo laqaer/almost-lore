@@ -166,3 +166,9 @@ Lead with the illustrated story, not an introduction to the publication. Keep th
 Against main at 593d2a5, the cover moved from y=456 to 122 and the bottom of the read prompt from y=982 to 642 at 390 × 844. The prompt fit on 2 of 6 screens before and 6 of 6 after (320, 390, 768, 1024, 1440 and 1920 px wide). Local Chromium checks covered all 14 stories and 42 related cards. Build, lint, types, 20 browser tests, 15 unit tests, four local refund checks and the read-only production status check passed.
 
 These are layout and navigation results, not a readership or sales measurement ([#32](https://github.com/laqaer/almost-lore/issues/32)). See the PR for merge and live verification. The ops Worker and checkout are unchanged.
+
+## Poyais source exercise, 2026-12-12
+
+[Source revision](https://github.com/laqaer/almost-lore/commit/3281793ba1ca7f26156b59bff58225fe9da5562e) · [E3 criteria](../ops/EXPERIMENTS.md#e3--the-discussion-leaders-reference) · [measurement issue](https://github.com/laqaer/almost-lore/issues/32).
+
+The activity and its keyboard-accessible notes remain available with card payments paused. The unchanged Checkout component owns availability. Local lint, unit checks, static build, typecheck, desktop and phone Playwright, production status GET and local refund checks passed. The browser test stubs status and intercepts checkout. No payment was attempted. Merging the static site does not deploy the ops Worker. Verify the Vercel production revision and public page before starting E3.

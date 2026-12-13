@@ -186,3 +186,7 @@ E1 is closed, and indexing is now measurable through OpenSEO. Use that evidence 
 Keep E1's original deadline and unsuccessful outcome. Read the current measurement record above before adding story volume.
 E2's November 14 evaluation is inconclusive. Recover its original-window checkout counts as recorded above.
 Sales tax configuration remains unverified.
+
+## 2026-12-12 — Source activity
+
+See [E3](EXPERIMENTS.md#e3--the-discussion-leaders-reference) for the new test and the bounded original-window evidence. The November evaluation is historical. No change to ledger, fulfillment or Worker deployment. A source merge is not a verified experiment start.
