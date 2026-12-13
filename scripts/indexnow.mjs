@@ -20,6 +20,7 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 /** Hub, essays, and standing pages worth recrawl. */
 const PATHS = [
   "/",
+  "/history-books",
   "/about",
   "/contact",
   "/privacy",

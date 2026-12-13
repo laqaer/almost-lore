@@ -7,7 +7,7 @@ export const sanFranciscoFogStory: Story = {
   hook: "The city was part of an experiment. The residents had not agreed to take part.",
   yearLabel: "September 1950",
   published: "2026-09-25",
-  updated: "2026-10-28",
+  updated: "2026-12-12",
   sourcesNote:
     "This essay is original prose. The spray itself is not in dispute: later Army biological-warfare records, discussed in congressional hearings in the 1970s, describe a late-September 1950 operation in which Serratia marcescens and Bacillus globigii were released from a ship offshore of San Francisco. Published accounts do not agree on the exact calendar: some say six days from about 26 September, some say 20–27 September, and a recent local account says eight days. Stanford physicians published a 1951 paper on eleven Serratia infections at the hospital, including Edward J. Nevin, who died of an endocarditis. The Army maintained the organisms were harmless simulants and that the cluster was coincidence; the infections followed medical procedures, and other city hospitals did not report the same spike. We do not upgrade a correlation the hearings left open into a verdict.",
   sections: [
@@ -44,6 +44,15 @@ export const sanFranciscoFogStory: Story = {
         "On a forum, the spray arrives as a completed crime. The Navy attacked San Francisco and called it fog. The second clause is fair as a description of what residents were allowed to know. The first clause settles a question the hearings left open, and settling it makes the story easier to share than it is to prove.",
         "If you came here from a sentence about bacteria in the fog, stay for the narrower thing the file will support. A government released a living organism over a city, without consent, because a red colony on a plate was the data it wanted. One man died of that organism in a hospital that week. The state declined to call those the same event. The near-miss is not a weapon that almost was. It is a measurement that treated a city as weather, and a death that the measurement was not designed to count.",
       ],
+    },
+  ],
+  furtherReading: [
+    {
+      title: "The Ghost Map",
+      author: "Steven Johnson",
+      href: "https://www.amazon.com/s?k=The+Ghost+Map+Steven+Johnson+book&tag=laqaer-20",
+      note: "In 1854 London, a physician and a curate traced a cholera outbreak. What made a link to one pump easier to investigate than the San Francisco cluster?",
+      publisherUrl: "https://www.penguinrandomhouse.com/books/295522/the-ghost-map-by-steven-johnson/",
     },
   ],
 };

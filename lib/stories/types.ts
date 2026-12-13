@@ -12,6 +12,7 @@ export type StoryDossier = {
 export type FurtherReading = {
   title: string;
   author: string;
+  publisherUrl?: string;
   href: string;
   note: string;
 };

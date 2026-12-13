@@ -365,3 +365,24 @@ test("the Darien byline reaches both disclosed books without visiting the retail
   }
   await expectNoHorizontalOverflow(page);
 });
+
+test("the bookshelf pairs every story with disclosed books and links back to reading", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "All 20 books", exact: false }).click();
+  await expect(page).toHaveURL(/\/history-books$/);
+  await expect(page.locator(".shelf-story")).toHaveCount(stories.length);
+  await expect(page.locator(".shelf-disclosure")).toContainText("As an Amazon Associate");
+  const books = page.locator(".shelf-story a[rel~=sponsored]");
+  await expect(books).toHaveCount(20);
+  const urls = await books.evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
+  expect(new Set(urls).size).toBe(20);
+  for (const raw of urls) {
+    const url = new URL(raw);
+    expect(url.host).toBe("www.amazon.com");
+    expect(url.searchParams.getAll("tag")).toEqual(["laqaer-20"]);
+  }
+  await expectNoHorizontalOverflow(page);
+  await page.locator("#forgotten-scheme").getByText("Read the essay", { exact: false }).click();
+  await expect(page).toHaveURL(/\/stories\/forgotten-scheme$/);
+  await expect(page.locator("#books")).toContainText("The Secret Subway");
+});

@@ -32,8 +32,17 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
 
   const path = storyPath(story.slug);
   const image = storySocialImage(story.slug);
+  const searchTitles: Record<string, string> = {
+    "caroline-affair": "The Caroline affair: the 1837 Niagara raid",
+    "dogger-bank-1904": "The Dogger Bank incident of 1904",
+    "forgotten-scheme": "Beach Pneumatic Transit: New York’s air subway",
+    "balloon-almost-atlantic": "Zanussi’s 1978 Atlantic balloon attempt",
+    "san-francisco-fog-1950": "San Francisco’s secret 1950 fog experiment",
+    "fashoda-incident-1898": "The Fashoda incident of 1898",
+    "trent-affair": "The Trent affair: four arrests at sea in 1861",
+  };
   return {
-    title: story.title,
+    title: searchTitles[story.slug] ?? story.title,
     description: story.dek,
     alternates: { canonical: path },
     openGraph: {

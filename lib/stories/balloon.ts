@@ -7,7 +7,7 @@ export const balloonStory: Story = {
   hook: "They crossed most of an ocean. About 110 miles kept them from the record.",
   yearLabel: "July 1978",
   published: "2026-09-11",
-  updated: "2026-10-28",
+  updated: "2026-12-12",
   sourcesNote:
     "This essay is original prose. The flight is documented in contemporaneous British reporting — including BBC coverage as the leak was happening — and in the later public record of Double Eagle II’s August 1978 crossing. Distances and the eight-foot tear come from those contemporary accounts.",
   sections: [
@@ -44,6 +44,15 @@ export const balloonStory: Story = {
         "Retellings often say they were “so close.” Distance is the only honest intensifier. A hundred and ten miles of cold water is close in the way a runway is close when you are still in cloud. The rest of the lore around early Atlantic ballooning — curses, gentlemen’s agreements, a single doomed romantic — is mostly later color. The public file is plainer: a leak reported while the flight was still a news story, a tear in a storm, a designed capsule, a trawler, and then someone else’s barley field.",
         "Almost Lore is not in the business of ranking courage. The near-miss that belongs on this site is mechanical and documentary. Zanussi proved that a British Rozière could take two men most of the way across a basin that had been eating balloons for years, and that “most of the way” is a phrase you can measure. The successful crossing did not erase that measurement. It just made it easy to forget.",
       ],
+    },
+  ],
+  furtherReading: [
+    {
+      title: "Falling Upwards",
+      author: "Richard Holmes",
+      href: "https://www.amazon.com/s?k=Falling+Upwards+Richard+Holmes+book&tag=laqaer-20",
+      note: "A history of the balloonists who came before Zanussi. Read it for the early attempts to cross long distances with little control over the landing.",
+      publisherUrl: "https://www.penguinrandomhouse.com/books/208078/falling-upwards-by-richard-holmes/",
     },
   ],
 };

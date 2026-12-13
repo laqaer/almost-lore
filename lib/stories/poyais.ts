@@ -7,7 +7,7 @@ export const poyaisStory: Story = {
   hook: "The banknotes were real. The capital was not.",
   yearLabel: "1822–1823",
   published: "2026-09-11",
-  updated: "2026-11-25",
+  updated: "2026-12-12",
   sourcesNote:
     "This essay is original prose. It follows the public outline of the Poyais episode as it appears in contemporary loan notices, later court and newspaper coverage, and modern scholarship on the 1822–23 London and Scottish issues. Departure dates, passenger counts, and death totals are not a single agreed ledger; where later writers disagree, the disagreement is named rather than averaged into a fake precision.",
   dossier: {
@@ -67,6 +67,13 @@ export const poyaisStory: Story = {
       author: "David Sinclair",
       href: "https://www.amazon.com/dp/0306813092?tag=laqaer-20",
       note: "A history of Gregor MacGregor’s Poyais scheme: the land grant, the London loan, and the settlers sent to the Mosquito Coast.",
+    },
+    {
+      title: "The Lost City of Z",
+      author: "David Grann",
+      href: "https://www.amazon.com/s?k=The+Lost+City+of+Z+David+Grann+book&tag=laqaer-20",
+      note: "Percy Fawcett’s search in Brazil offers a counterpoint to Poyais. What evidence would persuade you that a place on a map actually existed?",
+      publisherUrl: "https://www.penguinrandomhouse.com/books/70475/the-lost-city-of-z-by-david-grann/9781400078455/",
     },
   ],
   faq: [

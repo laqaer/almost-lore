@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
@@ -7,6 +8,12 @@ import { carolineAffairStory } from "@/lib/stories/caroline-affair";
 import { forgottenSchemeStory } from "@/lib/stories/forgotten-scheme";
 import { pigWarStory } from "@/lib/stories/pig-war";
 import { poyaisStory } from "@/lib/stories/poyais";
+
+export const metadata: Metadata = {
+  title: { absolute: "Almost Lore | Strange but true stories from history" },
+  description: "Read short histories of lost expeditions, border disputes and remarkable schemes. Find the records behind each story and a book to read next.",
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+};
 
 export default function HomePage() {
   const lead = storyPreview(carolineAffairStory);
@@ -46,6 +53,12 @@ export default function HomePage() {
           ))}
           <Link className="text-link shortlist-all" href="#stories">Explore all {stories.length} stories <span aria-hidden="true">↗</span></Link>
         </aside>
+      </section>
+      <section className="reading-desk" aria-label="Reading room">
+        <h2>From the bookshelf</h2>
+        <p>Two ships wrecked in 1741. Two crews with very different accounts of survival. Read Bering’s winter alongside <i>The Wager</i>.</p>
+        <Link href="/history-books#bering-island-winter">See the pairing →</Link>
+        <Link href="/history-books">All 20 books →</Link>
       </section>
       <AdSlot />
       <StoryArchive stories={stories.map(storyPreview)} />
