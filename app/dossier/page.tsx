@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckoutNotice } from "@/components/checkout-notice";
+import { JsonLd } from "@/components/json-ld";
 import { openGraphImage, twitterWithImage } from "@/lib/metadata";
+import { pageJsonLd } from "@/lib/schema";
 
 const title = "The Poyais working file";
 const description =
-  "Try a free ten-minute Poyais source exercise for a class or reading group. The optional $9 printable reference covers the 1822 loan, four ships and the disputed counts.";
+  "A free ten-minute Poyais source exercise for a class or reading group. The optional $9 file covers the 1822 loan, four ships, and the disputed counts.";
 
 export const metadata: Metadata = {
   title,
@@ -27,6 +29,15 @@ export const metadata: Metadata = {
 export default function DossierPage() {
   return (
     <article className="folio">
+      <JsonLd
+        data={pageJsonLd({
+          type: "WebPage",
+          path: "/dossier",
+          name: title,
+          description,
+          partOfSite: true,
+        })}
+      />
       <h1 className="folio-title">
         The Poyais working file
       </h1>

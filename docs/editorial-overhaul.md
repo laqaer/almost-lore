@@ -172,3 +172,21 @@ These are layout and navigation results, not a readership or sales measurement (
 [Source revision](https://github.com/laqaer/almost-lore/commit/3281793ba1ca7f26156b59bff58225fe9da5562e) · [E3 criteria](../ops/EXPERIMENTS.md#e3--the-discussion-leaders-reference) · [measurement issue](https://github.com/laqaer/almost-lore/issues/32).
 
 The activity and its keyboard-accessible notes remain available with card payments paused. The unchanged Checkout component owns availability. Local lint, unit checks, static build, typecheck, desktop and phone Playwright, production status GET and local refund checks passed. The browser test stubs status and intercepts checkout. No payment was attempted. Merging the static site does not deploy the ops Worker. Verify the Vercel production revision and public page before starting E3.
+
+## Page types and dossier description, 2026-12-14
+
+Fleet checks R18 and R13 have no separate GitHub issue.
+
+`/about` adds an AboutPage JSON-LD block with the page name, the page description, url `https://almostlore.com/about`, and isPartOf the site WebSite. The Organization block stays. `/dossier` is one exercise and one optional file, so the new block is WebPage. Its url is `https://almostlore.com/dossier`, and isPartOf points at the same WebSite. The dossier meta description is 150 characters. Open Graph and Twitter use that text. Story text is unchanged.
+
+`npm ci`, `npx playwright install chromium`, `npm run build`, and `npm run test:e2e` completed. The suite passed 30 tests on desktop and mobile Chromium. The new test reads the built `/about` and `/dossier` HTML and requires AboutPage, WebPage, and a dossier meta description of 160 characters or fewer. Playwright serves the export at `127.0.0.1:4322`.
+
+| Stage | Status |
+| --- | --- |
+| Implementation | Complete in this change |
+| Local static-export verification | Passed, 30 Playwright tests |
+| Merge | Not merged |
+| Website deployment | Not deployed |
+| Ops Worker | Unchanged |
+
+This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
