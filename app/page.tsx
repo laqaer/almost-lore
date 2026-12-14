@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +24,7 @@ export default function HomePage() {
 
   return (
     <div className="shell">
+      <Script src="/illustration.js" strategy="afterInteractive" />
       <section className="front-page" aria-label="Featured stories">
         <div className="cover-story">
           <Link href={lead.href} className="cover-link" aria-label="Read the Caroline affair">
