@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { openGraphImage, twitterWithImage } from "@/lib/metadata";
-import { organizationJsonLd } from "@/lib/schema";
+import { organizationJsonLd, pageJsonLd } from "@/lib/schema";
 import { editorialNote, fundingNote, site } from "@/lib/site";
 
 const title = "About Almost Lore";
@@ -30,6 +30,15 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="folio">
+      <JsonLd
+        data={pageJsonLd({
+          type: "AboutPage",
+          path: "/about",
+          name: title,
+          description,
+          partOfSite: true,
+        })}
+      />
       <JsonLd data={organizationJsonLd()} />
       <h1 className="folio-title">
         A reader for near-misses, published by Laqaer

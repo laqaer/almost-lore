@@ -73,17 +73,20 @@ export function faqPageJsonLd(input: { path: string; faq: StoryFaq }) {
 }
 
 export function pageJsonLd(input: {
-  type: "ContactPage" | "WebPage";
+  type: "AboutPage" | "ContactPage" | "WebPage";
   path: string;
   name: string;
   description: string;
+  partOfSite?: boolean;
 }) {
+  const url = siteUrl();
   return {
     "@context": "https://schema.org",
     "@type": input.type,
     name: input.name,
     description: input.description,
-    url: `${siteUrl()}${input.path}`,
+    url: `${url}${input.path}`,
+    ...(input.partOfSite ? { isPartOf: { "@type": "WebSite", name: site.name, url } } : {}),
     inLanguage: "en-US",
   };
 }
