@@ -175,7 +175,7 @@ The activity and its keyboard-accessible notes remain available with card paymen
 
 ## Page types and dossier description, 2026-12-14
 
-Fleet checks R18 and R13 have no separate GitHub issue.
+Fleet checks R18 and R13 have no separate GitHub issue. The change is pull request [#58](https://github.com/laqaer/almost-lore/pull/58). The behavior is commit [`9e359f1`](https://github.com/laqaer/almost-lore/commit/9e359f11aec6fea69c6ff2dd6cbfeefb6552a086).
 
 `/about` adds an AboutPage JSON-LD block with the page name, the page description, url `https://almostlore.com/about`, and isPartOf the site WebSite. The Organization block stays. `/dossier` is one exercise and one optional file, so the new block is WebPage. Its url is `https://almostlore.com/dossier`, and isPartOf points at the same WebSite. The dossier meta description is 150 characters. Open Graph and Twitter use that text. Story text is unchanged.
 
@@ -183,7 +183,7 @@ Fleet checks R18 and R13 have no separate GitHub issue.
 
 | Stage | Status |
 | --- | --- |
-| Implementation | Complete in this change |
+| Implementation | Complete in [#58](https://github.com/laqaer/almost-lore/pull/58) |
 | Local static-export verification | Passed, 30 Playwright tests |
 | Merge | Not merged |
 | Website deployment | Not deployed |
