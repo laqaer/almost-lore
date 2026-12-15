@@ -1,6 +1,14 @@
 # Almost Lore — operating state
 
-Updated: 2026-12-12
+Updated: 2026-12-15
+
+## Refund checks deployed · December 15
+
+The [refund repair #34](https://github.com/laqaer/almost-lore/pull/34) is live on the separate operations Worker as of 20:20 UTC. Both served modules match [c0ed250](https://github.com/laqaer/almost-lore/commit/c0ed250334e4e50bf1f2450e5701482cebd6b6ff) byte for byte. Cloudflare reported 100% on version `60369de9`. The prior modules matched [4445fdd](https://github.com/laqaer/almost-lore/commit/4445fdded052cb2a828045daad8c7cffefdf5863). Only script content changed. The binding names and types, KV namespace, compatibility settings and 13:00 UTC schedule matched before and after.
+
+The same local HTTP suite (`npm run test:e2e:refunds`) passed 1/4 against the previous modules and 4/4 against the new ones. Simulated full and partial refunds no longer release the file or count as paid cash. Missing refund evidence blocks delivery. An unrefunded paid session still downloads. All 17 existing tests passed.
+
+Both production routes returned healthy status and rejected a download without a session. The read-only ops check passed against the **pre-deployment** December 15 cron result. On December 16 after 13:15 UTC, check for a fresh scheduled result with both site probes OK and a successful Stripe ledger. A webhook alone cannot establish this ([#32](https://github.com/laqaer/almost-lore/issues/32)). Neither a purchase nor a refund was made; [live end-to-end acceptance](https://github.com/laqaer/almost-lore/issues/22) remains separate. [E3 dates and criteria](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) are unchanged.
 
 ## E2 Evaluation Attempt, 2026-11-14
 
