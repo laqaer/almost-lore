@@ -1,6 +1,6 @@
 # Almost Lore — operating state
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 ## Refund checks deployed · December 15
 
@@ -8,7 +8,11 @@ The [refund repair #34](https://github.com/laqaer/almost-lore/pull/34) is live o
 
 The same local HTTP suite (`npm run test:e2e:refunds`) passed 1/4 against the previous modules and 4/4 against the new ones. Simulated full and partial refunds no longer release the file or count as paid cash. Missing refund evidence blocks delivery. An unrefunded paid session still downloads. All 17 existing tests passed.
 
-Both production routes returned healthy status and rejected a download without a session. The read-only ops check passed against the **pre-deployment** December 15 cron result. On December 16 after 13:15 UTC, check for a fresh scheduled result with both site probes OK and a successful Stripe ledger. A webhook alone cannot establish this ([#32](https://github.com/laqaer/almost-lore/issues/32)). Neither a purchase nor a refund was made; [live end-to-end acceptance](https://github.com/laqaer/almost-lore/issues/22) remains separate. [E3 dates and criteria](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) are unchanged.
+Both production routes returned healthy status and rejected a download without a session. The read-only ops check passed against the **pre-deployment** December 15 cron result.
+
+**December 16 · First scheduled check after deployment.** The [public status](https://almostlore.com/api/status) reported `source: cron` at `2026-12-16T13:00:34.092Z`. Both the homepage and Pig War returned HTTP 200. The untruncated `stripe_checkout_sessions` ledger reported zero paid sessions and $0 provisional live cash. [`npm run test:e2e:ops`](https://github.com/laqaer/almost-lore/blob/c4fba724b05072453375a0c4c9131dfb3dc29213/e2e/ops.test.mjs) passed 1/1 against production.
+
+This confirms one scheduled reconciliation, not [a live purchase and refund](https://github.com/laqaer/almost-lore/issues/22). The summary omits checkout starts and a later webhook can still replace it ([#32](https://github.com/laqaer/almost-lore/issues/32)). [E3 dates and criteria](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) are unchanged.
 
 ## E2 Evaluation Attempt, 2026-11-14
 
