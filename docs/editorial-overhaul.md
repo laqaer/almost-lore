@@ -193,7 +193,7 @@ This note does not deploy the site and does not submit IndexNow. A website deplo
 
 ## Featured History Books, 2026-12-22
 
-Task MOGUL-AL-HOME-CTA-001 has no separate GitHub issue. The homepage now shows a `Featured History Books` strip after the reading desk. The strip lists four books by title and author. Each title uses the Amazon URL already published on `/history-books`, with `tag=laqaer-20`, `rel="sponsored nofollow noopener"`, and `target="_blank"`. The four books are the first book listed for the Caroline affair, Poyais, Bering Island, and Venezuela essays, in that order. The strip shows `As an Amazon Associate, Almost Lore earns from qualifying purchases.` and links to `/history-books`. The reading desk and its `All 20 books` link stay in place. Essay text is unchanged.
+Task MOGUL-AL-HOME-CTA-001 has no separate GitHub issue. The change is pull request [#61](https://github.com/laqaer/almost-lore/pull/61). The homepage now shows a `Featured History Books` strip after the reading desk. The strip lists four books by title and author. Each title uses the Amazon URL already published on `/history-books`, with `tag=laqaer-20`, `rel="sponsored nofollow noopener"`, and `target="_blank"`. The four books are the first book listed for the Caroline affair, Poyais, Bering Island, and Venezuela essays, in that order. The strip shows `As an Amazon Associate, Almost Lore earns from qualifying purchases.` and links to `/history-books`. The reading desk and its `All 20 books` link stay in place. Essay text is unchanged.
 
 `lib/history-books.ts` owns the bookshelf list. `/history-books` reads its three shelves and 20 books from that module. The homepage reads the four featured books from the same module.
 
@@ -203,7 +203,7 @@ Local checks used the static export. `npm run lint` reported the existing `publi
 | --- | --- |
 | Implementation | Complete on the pull request branch |
 | Local static-export verification | Lint, typecheck, unit tests, build, 32 browser tests, and 4 refund checks passed |
-| Pull request | Pending |
+| Pull request | [#61](https://github.com/laqaer/almost-lore/pull/61) |
 | Merge | Not merged |
 | Website deployment | Not deployed. Production stays unchanged until merge and deploy. |
 | Ops Worker | Unchanged |
