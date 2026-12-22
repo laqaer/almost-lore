@@ -190,3 +190,22 @@ Fleet checks R18 and R13 have no separate GitHub issue. The change is pull reque
 | Ops Worker | Unchanged |
 
 This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
+
+## Featured History Books, 2026-12-22
+
+Task MOGUL-AL-HOME-CTA-001 has no separate GitHub issue. The homepage now shows a `Featured History Books` strip after the reading desk. The strip lists four books by title and author. Each title uses the Amazon URL already published on `/history-books`, with `tag=laqaer-20`, `rel="sponsored nofollow noopener"`, and `target="_blank"`. The four books are the first book listed for the Caroline affair, Poyais, Bering Island, and Venezuela essays, in that order. The strip shows `As an Amazon Associate, Almost Lore earns from qualifying purchases.` and links to `/history-books`. The reading desk and its `All 20 books` link stay in place. Essay text is unchanged.
+
+`lib/history-books.ts` owns the bookshelf list. `/history-books` reads its three shelves and 20 books from that module. The homepage reads the four featured books from the same module.
+
+Local checks used the static export. `npm run lint` reported the existing `public/illustration.js` warnings and no errors. `npm run typecheck`, `npm test` (17 tests), `npm run build`, and `npm run test:e2e` (32 desktop and mobile tests) passed. `e2e/browser/featured-books.spec.ts` reads built `/` HTML. It requires the heading, the disclosure, the `/history-books` link, and four Amazon links with `tag=laqaer-20` and `rel="sponsored nofollow noopener"`. Each of those hrefs must also appear on built `/history-books` HTML. `npm run test:e2e:refunds` passed 4 local Worker checks. Helper launch on port 4321 still expects the old home `h1` `Come down the rabbit hole.` The current `h1` is `The night the Caroline burned`, so that launch timed out. The heading mismatch predates this change.
+
+| Stage | Status |
+| --- | --- |
+| Implementation | Complete on the pull request branch |
+| Local static-export verification | Lint, typecheck, unit tests, build, 32 browser tests, and 4 refund checks passed |
+| Pull request | Pending |
+| Merge | Not merged |
+| Website deployment | Not deployed. Production stays unchanged until merge and deploy. |
+| Ops Worker | Unchanged |
+
+This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.

@@ -43,7 +43,7 @@ Keep implementation details out of the map except where a command would otherwis
 
 ## Features
 
-- [Story hub](./story-hub.md) covers the homepage wordmark, cover story, searchable collection, and the missing-page state.
+- [Story hub](./story-hub.md) covers the homepage wordmark, cover story, Featured History Books strip with its built-HTML check, searchable collection, and the missing-page state.
 - [Read a story](./read-story.md) covers the cover link, an archive card, images, sources, sharing, and More stories.
 - [Section pages](./section-pages.md) covers About, Contact, Now, Privacy, Terms, Support, and Friends.
 - [Working file](./working-file.md) covers the Poyais dossier page and the download page without a checkout session.
