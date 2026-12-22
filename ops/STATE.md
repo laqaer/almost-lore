@@ -1,6 +1,6 @@
 # Almost Lore — operating state
 
-Updated: 2026-12-16
+Updated: 2026-12-20
 
 ## Refund checks deployed · December 15
 
@@ -196,7 +196,7 @@ Track the incorrect cron-only assertion and missing scheduled-run evidence in [i
 Use only fresh Stripe-backed summaries, with the accounting limits above. Do not treat historical pre-activation zeros as current sales evidence.
 E1 is closed, and indexing is now measurable through OpenSEO. Use that evidence for the next title or internal-link repair.
 Keep E1's original deadline and unsuccessful outcome. Read the current measurement record above before adding story volume.
-The later bounded E2 read and [verified E3 window](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) supersede the November follow-up. Check distribution December 20 and evaluate after 14 complete open days.
+The later bounded E2 read and [verified E3 window](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) supersede the November follow-up. The [first-week distribution check](EXPERIMENTS.md#e3-distribution-check) found no matching checkout starts; qualified reach is unknown. Evaluate December 27 at 00:00 Pacific using the full 14 open days, not a sum of overlapping reports.
 Sales tax configuration remains unverified.
 
 ## 2026-12-12 — Source activity
