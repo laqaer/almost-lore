@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "@/components/json-ld";
+import { historyBookShelves as shelves, historyBooks as books } from "@/lib/history-books";
 import { openGraphImage, twitterWithImage } from "@/lib/metadata";
-import { stories, storyPath } from "@/lib/stories";
-import { collections, storyCollections } from "@/lib/stories/collections";
+import { storyPath } from "@/lib/stories";
 import { storyMedia } from "@/lib/stories/media";
 import { siteUrl } from "@/lib/site";
 
@@ -16,14 +16,6 @@ export const metadata: Metadata = {
   openGraph: { ...openGraphImage, title, description, url: path },
   twitter: { ...twitterWithImage, title, description },
 };
-
-const shelves = collections.map((name, index) => ({
-  name, key: `shelf-${index + 1}`,
-  essays: stories.filter(story => storyCollections[story.slug] === name).map(story => ({
-    ...story, books: story.sourceBook ? [story.sourceBook] : story.furtherReading ?? [],
-  })).filter(story => story.books.length),
-}));
-const books = shelves.flatMap(shelf => shelf.essays.flatMap(essay => essay.books));
 
 export default function Bookshelf() {
   const plate = storyMedia["forgotten-scheme"];

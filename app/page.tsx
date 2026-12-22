@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
 import { StoryArchive } from "@/components/story-archive";
+import { featuredHistoryBooks } from "@/lib/history-books";
 import { stories, storyPreview } from "@/lib/stories";
 import { carolineAffairStory } from "@/lib/stories/caroline-affair";
 import { forgottenSchemeStory } from "@/lib/stories/forgotten-scheme";
@@ -61,6 +62,20 @@ export default function HomePage() {
         <p>Two ships wrecked in 1741. Two crews with very different accounts of survival. Read Bering’s winter alongside <i>The Wager</i>.</p>
         <Link href="/history-books#bering-island-winter">See the pairing →</Link>
         <Link href="/history-books">All 20 books →</Link>
+      </section>
+      <section className="featured-books" aria-labelledby="featured-books-title">
+        <h2 id="featured-books-title">Featured History Books</h2>
+        <ul>{featuredHistoryBooks.map(book => (
+          <li key={book.href}>
+            <a href={book.href} rel="sponsored nofollow noopener" target="_blank"
+              aria-label={book.publisherUrl ? `Search Amazon for ${book.title}` : `View ${book.title} on Amazon`}>
+              {book.title} <span aria-hidden="true">↗</span>
+            </a>
+            <p>{book.author}</p>
+          </li>
+        ))}</ul>
+        <p>As an Amazon Associate, Almost Lore earns from qualifying purchases.</p>
+        <Link href="/history-books">See the full reading list →</Link>
       </section>
       <AdSlot />
       <StoryArchive stories={stories.map(storyPreview)} />

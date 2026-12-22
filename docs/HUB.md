@@ -10,6 +10,7 @@ This is the stable index for this owner-controlled repository. Existing source d
 | SEO metadata | [www redirect and page metadata, 2026-11-26](editorial-overhaul.md#seo-metadata-2026-11-26) |
 | Page JSON-LD | [About and dossier page types, 2026-12-14](editorial-overhaul.md#page-types-and-dossier-description-2026-12-14) |
 | Story answers | [Summaries and questions, 2026-12-03](editorial-overhaul.md#story-answers-2026-12-03) |
+| Homepage books strip | [Featured History Books, 2026-12-22](editorial-overhaul.md#featured-history-books-2026-12-22) |
 | Social launch | [Drafts, credits, and measurement baseline](social-launch.md) |
 | Experiments and operations | [Current state](../ops/STATE.md), [experiment rules and results](../ops/EXPERIMENTS.md), [profit ledger](../ops/LEDGER.md) |
 | Existing documentation | [Browse docs](./) |
