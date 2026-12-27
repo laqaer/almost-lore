@@ -4,6 +4,10 @@ Mandate start: 2026-09-26. Currency: USD.
 
 This file is the narrative ledger. It is not a processor export. Exclude test charges from customer revenue.
 
+## E3 close, 2026-12-27
+
+For December 13–26 Pacific, the [two complete Stripe windows](EXPERIMENTS.md#e3-final-result) showed no matching paid sessions. Verified outside receipts for this offer: **$0**. The [review](https://github.com/laqaer/portfolio-ops/blob/3080661271580372ff329fb74f74dd264186010b/memory/journal/portfolio.jsonl#L59) identified no related refunds. This is a product-specific result, not a processor balance or a profit calculation.
+
 ## Refund classification repair, 2026-10-31
 
 The source repair reads refund amounts from the expanded Stripe Charge. PaymentIntent has no `amount_refunded` field.

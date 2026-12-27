@@ -1,6 +1,12 @@
 # Almost Lore — operating state
 
-Updated: 2026-12-20
+Updated: 2026-12-27
+
+## E3 closed · December 27
+
+[The 14-day test](EXPERIMENTS.md#e3-final-result) missed its target of one fulfilled outside sale. Neither week had a matching checkout start or payment. We do not know how many discussion leaders saw the offer.
+
+The daily editorial desk stopped. Keep the [free exercise](https://almostlore.com/dossier), delivery, [support and refunds](https://almostlore.com/support) available. Do not extend the paid file or create another. The separate Worker and its scheduled reconciliation are unchanged.
 
 ## Refund checks deployed · December 15
 
@@ -191,12 +197,12 @@ States to keep distinct: one probe cron has fired unattended. The daily 13:00 UT
 
 IndexNow maintenance, 2026-09-30: removed `/dossier/thanks` from the submission list because the checkout delivery page declares `noindex`. Verified the dry-run payload retains 23 public URLs, including all 14 essays, and omits the delivery page. No live submission was made; this is not evidence of indexing or revenue.
 
-Issue #23 is complete. Continue the existing read-only freshness check with `npm run test:e2e:ops`; do not create another monitoring loop.
+No distribution test is open. The homepage and essay were already part of E3. The [social drafts](../docs/social-launch.md) require an approved account and copy; no such approval is recorded. Resume editorial work only for a different, permitted channel with a reachable audience, a way to measure exposure, a fixed end date and a stop rule. Test that channel before considering another file.
+
+Issue #23 is complete. Use `npm run test:e2e:ops` for read-only freshness checks; do not create another monitoring loop.
 Track the incorrect cron-only assertion and missing scheduled-run evidence in [issue #32](https://github.com/laqaer/almost-lore/issues/32). Keep the test unchanged pending correction.
 Use only fresh Stripe-backed summaries, with the accounting limits above. Do not treat historical pre-activation zeros as current sales evidence.
-E1 is closed, and indexing is now measurable through OpenSEO. Use that evidence for the next title or internal-link repair.
-Keep E1's original deadline and unsuccessful outcome. Read the current measurement record above before adding story volume.
-The later bounded E2 read and [verified E3 window](EXPERIMENTS.md#e3-production-verification-2026-12-12-pacific) supersede the November follow-up. The [first-week distribution check](EXPERIMENTS.md#e3-distribution-check) found no matching checkout starts; qualified reach is unknown. Evaluate December 27 at 00:00 Pacific using the full 14 open days, not a sum of overlapping reports.
+E1 remains closed without demonstrated success by its original deadline. Later OpenSEO measurements and the bounded E2 processor read do not move either window.
 Sales tax configuration remains unverified.
 
 ## 2026-12-12 — Source activity

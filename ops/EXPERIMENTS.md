@@ -99,3 +99,18 @@ The [December 20 review (owner access)](https://github.com/laqaer/portfolio-ops/
 A separate live check on [0e66eb8](https://github.com/laqaer/almost-lore/commit/0e66eb8525fcfa0d803952e8553f5cf19b748712) confirmed that the [homepage](https://almostlore.com/) and [Poyais essay](https://almostlore.com/stories/poyais-invented-country) both offered the free exercise. In Chromium at 390 and 1440 px, the essay link opened [the exercise](https://almostlore.com/dossier), the leader’s notes expanded, and the $9 button was enabled for `poyais-working-file`. No checkout was submitted. The [read-only ops check](https://github.com/laqaer/almost-lore/blob/0e66eb8525fcfa0d803952e8553f5cf19b748712/e2e/ops.test.mjs) passed 1/1.
 
 That verifies a route to the offer, not continuous uptime or how many teachers or reading groups reached it. Keep the offer unchanged. Apply the zero-start pivot only if the full-window processor read supports it on December 27.
+
+### E3 final result
+
+**Closed December 27, 2026 at 00:00 Pacific (08:00 UTC).** The target was one fulfilled, non-owner purchase. No qualifying sale was observed. The two complete Pacific weeks cover the original window without overlap:
+
+| Live Stripe sessions matching `poyais-working-file` (owner access) | Starts | Paid |
+| --- | ---: | ---: |
+| [December 13–19](https://github.com/laqaer/portfolio-ops/blob/432d49dbc73f343cb9cd077621d400ccd546320c/data/scoreboard.json#L63-L70) | 0 | 0 |
+| [December 20–26](https://github.com/laqaer/portfolio-ops/blob/6e661dd91efa3379455b657f3ae2834d05c07c76/data/scoreboard.json#L61-L68) | 0 | 0 |
+
+The [December 27 review](https://github.com/laqaer/portfolio-ops/blob/3080661271580372ff329fb74f74dd264186010b/reports/2026-12-27-revenue.md#L55) found all 14 stored summaries unpaused, both probes healthy and no ledger truncation. No documented downtime excluded a day. These snapshots do not prove continuous uptime or count starts. The counts above use the hosted processor reads, not partial days or rolling daily totals.
+
+**Decision:** Apply the zero-start rule. Stop extending this reference and test a different distribution channel before making another file. The three-start payment check did not trigger. Qualified reach was not established, so the result does not show that teachers or reading groups rejected the file.
+
+After cutoff, the [production check](https://github.com/laqaer/almost-lore/blob/3628f2c4f2a6841344ad8d92d4dc61c66d9cdb34/e2e/ops.test.mjs) passed 1/1. Read-only GETs returned 200 for the free exercise with leader’s notes and for the support form. No checkout, support submission or deployment was needed for this decision.
