@@ -209,3 +209,19 @@ Local checks used the static export. `npm run lint` reported the existing `publi
 | Ops Worker | Unchanged |
 
 This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
+
+## Removed Featured History Books, 2026-12-29
+
+Task MOGUL-AL-HOME-REVERT-001 removes the homepage `Featured History Books` strip added by pull request [#61](https://github.com/laqaer/almost-lore/pull/61). That pull request landed as squash commit [`0e66eb8`](https://github.com/laqaer/almost-lore/commit/0e66eb8525fcfa0d803952e8553f5cf19b748712). A full `git revert` of that commit applied cleanly. It would also restore the inline `/history-books` list and delete `lib/history-books.ts`. This change keeps that module and leaves `/history-books` rendering unchanged.
+
+The homepage no longer shows the strip. Built `/` HTML contains no `Featured History Books` and no `tag=laqaer-20`. The homepage had no `laqaer-20` link before #61, and none remains after this removal. `/history-books` and inner-page Amazon links keep `tag=laqaer-20`. `lib/history-books.ts` still owns the bookshelf list. The unused `featuredHistoryBooks` export is gone. Essay text is unchanged.
+
+Local checks used the static export. `npm run lint` reported the existing `public/illustration.js` warnings and no errors. `npm run typecheck`, `npm test` (17 tests), `npm run build`, and `npm run test:e2e` (32 desktop and mobile tests) passed. `e2e/browser/featured-books.spec.ts` reads built `/` HTML and requires that it contain no `Featured History Books` and no `tag=laqaer-20`. The same test requires built `/history-books` HTML to contain `tag=laqaer-20`. This note does not deploy the site and does not submit IndexNow. A website deployment does not publish `almost-lore-ops`.
+
+| Stage | Status |
+| --- | --- |
+| Implementation | Complete on the pull request branch |
+| Local static-export verification | Lint, typecheck, unit tests, build, and 32 browser tests passed |
+| Merge | Not merged |
+| Website deployment | Not deployed. Production stays unchanged until merge and deploy. |
+| Ops Worker | Unchanged |

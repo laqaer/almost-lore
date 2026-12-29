@@ -1,4 +1,4 @@
-import { getStory, stories, type Story } from "@/lib/stories";
+import { stories, type Story } from "@/lib/stories";
 import { collections, storyCollections } from "@/lib/stories/collections";
 
 export function storyBooks(story: Story) {
@@ -13,6 +13,3 @@ export const historyBookShelves = collections.map((name, index) => ({
 }));
 
 export const historyBooks = historyBookShelves.flatMap(shelf => shelf.essays.flatMap(essay => essay.books));
-
-export const featuredHistoryBooks = ["caroline-affair", "poyais-invented-country", "bering-island-winter", "venezuelan-crisis-1895"]
-  .map(slug => storyBooks(getStory(slug)!)[0]);

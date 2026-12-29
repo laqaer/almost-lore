@@ -77,7 +77,8 @@ Use accessible names and public routes. The maintained feature files contain exa
 | --- | --- |
 | `Almost Lore home` | Header wordmark returns to `/` |
 | `The stories` | Opens the story collection at `/#stories` |
-| `Featured History Books` | Homepage strip of four tagged Amazon picks from `/history-books` |
+| Built `/` | No `Featured History Books` heading and no `tag=laqaer-20` |
+| `/history-books` | Amazon links still carry `tag=laqaer-20` |
 | `Read the Caroline affair` | Opens `/stories/caroline-affair` from the cover |
 | `Search stories` | Searches titles, summaries, years, and collections |
 | `All stories` | Clears the collection restriction |
