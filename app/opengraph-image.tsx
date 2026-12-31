@@ -1,66 +1,52 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import { ogImage } from "@/lib/metadata";
 
-// Build-time metadata image for Next.js static export.
 export const dynamic = "force-static";
-
-export const alt = "Almost Lore — public-record near-misses, written as stories";
+export const alt = ogImage.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const cover = await readFile(
+    path.join(process.cwd(), "public/images/stories/caroline-affair.jpg"),
+  );
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#2c2218",
-          color: "#f3eadc",
-          padding: "56px 64px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            fontSize: 22,
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-            color: "#d4a08c",
-          }}
-        >
-          Almost Lore
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 62,
-              fontWeight: 500,
-              lineHeight: 1.12,
-              letterSpacing: "0",
-              maxWidth: 980,
-            }}
-          >
-            Near-misses from the public record
+      <div style={{
+        display: "flex", width: "100%", height: "100%",
+        background: "#122f26", color: "#faf7ec",
+      }}>
+        {/* Satori renders the local illustration at build time. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`data:image/jpeg;base64,${cover.toString("base64")}`}
+          alt=""
+          width={810}
+          height={630}
+          style={{ position: "absolute", right: 0, objectFit: "cover" }}
+        />
+        <div style={{
+          display: "flex", width: "100%", flexDirection: "column",
+          justifyContent: "space-between", padding: "52px 62px",
+          backgroundImage: "linear-gradient(90deg, #122f26 0%, #122f26 32%, rgba(18,47,38,0.9) 40%, rgba(18,47,38,0) 73%)",
+        }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 38, letterSpacing: "-1.5px" }}>
+            <div style={{ width: 35, height: 4, background: "#edb279", marginRight: 18 }} />
+            Almost Lore
           </div>
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: 28,
-              color: "#d4c3ac",
-              maxWidth: 860,
-            }}
-          >
-            Original longform from the public record. Uncertainty left visible.
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 81, lineHeight: 1.04, letterSpacing: "-4px" }}>
+            <div>Strange history,</div>
+            <div>told from</div>
+            <div style={{ color: "#ffdda6" }}>the records.</div>
           </div>
-        </div>
-        <div style={{ display: "flex", fontSize: 22, color: "#a89884" }}>
-          almostlore.com · Laqaer
+          <div style={{ display: "flex", color: "#d2dece", fontSize: 22, letterSpacing: "3px" }}>
+            ALMOSTLORE.COM
+          </div>
         </div>
       </div>
     ),
-    { ...size },
+    size,
   );
 }

@@ -235,3 +235,9 @@ The owner requested this update directly. There is no separate tracking issue. [
 The local production build, type check, 17 policy tests and four refund fixtures passed. Lint had no errors and eight existing warnings in the illustration script. All 32 local browser tests passed with an extended local timeout after two initial phone screenshot timeouts. Screens at 320, 390, 768, 1280 and 1440 CSS pixels showed the cover and the reading action without horizontal overflow.
 
 At verification this was a preview awaiting merge and production deployment. This change leaves the essays, purchase flow and separate operations Worker untouched.
+
+## Link previews, 2026-12-30
+
+The homepage and default social preview now share the Caroline illustration and the archive's editorial line. The print is a later depiction. Its credit and provenance remain in the story media catalog. This follows [the new cover in #65](https://github.com/laqaer/almost-lore/pull/65) at [b0ed242](https://github.com/laqaer/almost-lore/commit/b0ed24297614c9cdec540daf0b1799f0d8681fcc).
+
+The static export gives the image an extensionless path. Vercel sets the PNG response type on that path alone. The browser suite checks the exported labels, paths and image bytes. Verify the live response type and image on the published domain separately. This change covers the public website only. Payment, analytics and the operations Worker stay outside the release.
