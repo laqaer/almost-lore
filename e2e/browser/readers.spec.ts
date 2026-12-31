@@ -389,3 +389,18 @@ test("the bookshelf pairs every story with disclosed books and links back to rea
   await expect(page).toHaveURL(/\/stories\/forgotten-scheme$/);
   await expect(page.locator("#books")).toContainText("The Secret Subway");
 });
+
+test("the shared cover has a readable label and a 1200 by 630 PNG", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /Almost Lore.*Caroline/);
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    const src = await page.locator(selector).getAttribute("content");
+    const path = new URL(src!).pathname;
+    expect(path).toBe("/opengraph-image");
+    const response = await page.request.get(path);
+    expect(response.ok()).toBeTruthy();
+    const bytes = await response.body();
+    expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+  }
+});

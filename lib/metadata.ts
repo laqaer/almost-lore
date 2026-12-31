@@ -5,7 +5,7 @@ export const ogImage = {
   url: `${siteUrl()}/opengraph-image`,
   width: 1200,
   height: 630,
-  alt: "Almost Lore — public-record near-misses, written as stories",
+  alt: "Almost Lore — Strange history, told from the records. A later illustration of the Caroline at Niagara Falls.",
 } as const;
 
 /**
