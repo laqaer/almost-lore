@@ -225,3 +225,9 @@ Local checks used the static export. `npm run lint` reported the existing `publi
 | Merge | Not merged |
 | Website deployment | Not deployed. Production stays unchanged until merge and deploy. |
 | Ops Worker | Unchanged |
+
+## December 30 · The Niagara cover
+
+The edition line introduces the archive and links to its stories on larger screens. The phone version keeps the existing archive links. The cover pairs the credited historical print with the question raised in the story. The print depicts a disputed plunge, so the teaser only describes the documented raid and trial. One link covers the illustration and the reading prompt.
+
+Run the production build and the reader tests for both viewport profiles. This is a static homepage change. It leaves the essays, purchase flow and operations Worker alone.
