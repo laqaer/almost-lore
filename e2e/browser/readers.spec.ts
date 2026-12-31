@@ -77,6 +77,9 @@ test("archive search, collections, and reset help readers find a story", async (
 test("the first screen offers a story and the paid file is distinct from the free essay", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByText("Strange history, told from the records")).toBeVisible();
+  await expect(page.locator(".cover-link img")).toHaveJSProperty("complete", true);
+  expect(await page.locator(".cover-link img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   const cover = page.getByRole("region", { name: "Featured stories" });
   await expect(cover.getByRole("heading", { level: 1, name: /Caroline/ })).toBeInViewport({ ratio: 1 });
   await expect(cover.getByText("Read the Caroline affair", { exact: false })).toBeInViewport({ ratio: 1 });

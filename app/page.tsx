@@ -25,16 +25,20 @@ export default function HomePage() {
   return (
     <div className="shell">
       <Script src="/illustration.js" strategy="afterInteractive" />
+      <p className="edition-line">
+        <span>Strange history, told from the records</span>
+        <a href="#stories">Browse {stories.length} stories <span aria-hidden="true">↓</span></a>
+      </p>
       <section className="front-page" aria-label="Featured stories">
         <div className="cover-story">
           <Link href={lead.href} className="cover-link" aria-label="Read the Caroline affair">
-            <Image src={lead.media.src} alt={lead.media.alt} width={lead.media.width} height={lead.media.height} preload sizes="(min-width: 1000px) 65vw, 100vw" unoptimized />
+            <Image src={lead.media.src} alt={lead.media.alt} width={lead.media.width} height={lead.media.height} preload sizes="(min-width: 1000px) 66vw, 100vw" unoptimized />
             <div className="cover-shade" />
             <div className="cover-copy">
-              <p className="kicker">1837 · The Niagara frontier</p>
+              <p className="kicker">Niagara River · December 1837</p>
               <h1>The night the <i>Caroline</i> burned</h1>
-              <p>{lead.dek}</p>
-              <span className="cover-cta">Read the Caroline affair <span aria-hidden="true">↗</span><span>{lead.minutes} min read</span></span>
+              <p>A British raid left an American steamer in flames and one man dead. Could a murder trial start a war?</p>
+              <span className="cover-cta"><span className="cover-read">Read the Caroline affair <span aria-hidden="true">→</span></span><span>{lead.minutes} min read</span></span>
             </div>
           </Link>
           <p className="cover-image-credit"><a href={lead.media.creditUrl} rel="noopener">{lead.media.credit}</a></p>
@@ -44,7 +48,7 @@ export default function HomePage() {
           {picks.map((story) => (
             <Link className="shortlist-story" key={story.href} href={story.href} aria-label={story.title}>
               <span className="shortlist-image">
-                <Image src={story.media.src} alt="" width={story.media.width} height={story.media.height} unoptimized sizes="130px" />
+                <Image src={story.media.src} alt="" width={story.media.width} height={story.media.height} loading="eager" unoptimized sizes="130px" />
               </span>
               <div>
                 <p className="kicker">{story.collection}</p>
