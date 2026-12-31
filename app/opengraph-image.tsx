@@ -19,7 +19,6 @@ export default async function OpenGraphImage() {
         background: "#122f26", color: "#faf7ec",
       }}>
         {/* Satori renders the local illustration at build time. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`data:image/jpeg;base64,${cover.toString("base64")}`}
           alt=""
