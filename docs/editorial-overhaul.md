@@ -230,4 +230,8 @@ Local checks used the static export. `npm run lint` reported the existing `publi
 
 The edition line introduces the archive and links to its stories on larger screens. The phone version keeps the existing archive links. The cover pairs the credited historical print with the question raised in the story. The print depicts a disputed plunge, so the teaser only describes the documented raid and trial. One link covers the illustration and the reading prompt.
 
-Run the production build and the reader tests for both viewport profiles. This is a static homepage change. It leaves the essays, purchase flow and operations Worker alone.
+The owner requested this update directly. There is no separate tracking issue. [PR #65](https://github.com/laqaer/almost-lore/pull/65) contains [the verified website changes](https://github.com/laqaer/almost-lore/commit/344a9f8fef252bc4bad61509b30a4b6178468ba2). The [GitHub export check](https://github.com/laqaer/almost-lore/actions/runs/52887150920) passed, including both reader profiles with the standard timeout.
+
+The local production build, type check, 17 policy tests and four refund fixtures passed. Lint had no errors and eight existing warnings in the illustration script. All 32 local browser tests passed with an extended local timeout after two initial phone screenshot timeouts. Screens at 320, 390, 768, 1280 and 1440 CSS pixels showed the cover and the reading action without horizontal overflow.
+
+At verification this was a preview awaiting merge and production deployment. This change leaves the essays, purchase flow and separate operations Worker untouched.
